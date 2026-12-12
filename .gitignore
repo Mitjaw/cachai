@@ -1,0 +1,47 @@
+# --- secrets / local config ---
+.env
+.env.*
+!.env.example
+# per-host deployment overrides (networks, host paths)
+docker-compose.override.yml
+
+# --- dependencies ---
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# --- build output ---
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# --- whisper / Hugging Face model caches ---
+models/
+hf/
+.cache/
+*.bin
+*.ct2
+
+# --- stored audio recordings and other runtime data ---
+data/
+*.webm
+*.m4a
+*.wav
+*.mp3
+*.ogg
+
+# --- reference material kept local (third-party clips, personal source dashboards) ---
+inspiration/
+VerbenDashboard*.jsx
+
+# --- test artefacts / editor / OS ---
+test-results/
+playwright-report/
+*.log
+.DS_Store
+.vscode/
+.idea/

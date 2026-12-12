@@ -1,0 +1,70 @@
+# CachAI: speak about a topic card, get vocabulary feedback, study the new words.
+#
+#   cp .env.example .env   # add your ANTHROPIC_API_KEY
+#   docker compose up -d --build
+#   open http://127.0.0.1:3088
+#
+# Ports are bound to 127.0.0.1 only. Docker-published ports bypass host
+# firewalls like UFW, so put a reverse proxy (Caddy, nginx) or a VPN such as
+# Tailscale in front if you want to reach it from your phone.
+#
+# The bundled Postgres (`db`) runs only when the `db` profile is active, which
+# .env.example does via COMPOSE_PROFILES=db. To use an existing Postgres
+# instead, drop that line and point DATABASE_URL at it.
+networks:
+  app:
+    driver: bridge
+
+volumes:
+  pgdata:
+  hf:
+
+services:
+  db:
+    image: postgres:16-alpine
+    profiles: ["db"]
+    environment:
+      POSTGRES_USER: cachai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cachai}
+      POSTGRES_DB: cachai
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cachai -d cachai"]
+      interval: 5s
+      retries: 10
+    networks:
+      - app
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    env_file: .env
+    environment:
+      TZ: America/Santiago
+      PYTHONUNBUFFERED: "1"
+      AUDIO_DIR: /data/audio
+      HF_HOME: /hf
+    volumes:
+      - ./data/audio:/data/audio
+      # faster-whisper models, downloaded on first use
+      - hf:/hf
+    ports:
+      - "127.0.0.1:8088:8000"
+    networks:
+      - app
+    mem_limit: 2g
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    environment:
+      TZ: America/Santiago
+    ports:
+      - "127.0.0.1:3088:3000"
+    depends_on:
+      - api
+    networks:
+      - app
+    mem_limit: 512m
+    restart: unless-stopped

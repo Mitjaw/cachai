@@ -1,0 +1,282 @@
+[
+ {
+  "type": "chile",
+  "title": "La once",
+  "prompt": "¿Cómo es la once en tu casa? ¿Qué se come y quiénes se juntan?",
+  "title_en": "Once (afternoon tea)",
+  "prompt_en": "What's once like at your house? What do you eat and who gets together?"
+ },
+ {
+  "type": "chile",
+  "title": "El carrete",
+  "prompt": "Cuenta cómo fue el último carrete al que fuiste.",
+  "title_en": "The party",
+  "prompt_en": "Tell me about the last party you went to."
+ },
+ {
+  "type": "chile",
+  "title": "La micro",
+  "prompt": "¿Cómo te mueves por la ciudad? Habla de la micro, el metro y los tacos.",
+  "title_en": "The bus",
+  "prompt_en": "How do you get around the city? Talk about the bus, the metro and traffic jams."
+ },
+ {
+  "type": "chile",
+  "title": "El 18",
+  "prompt": "¿Qué se hace para el 18 de septiembre? ¿Fondas, asado, cueca?",
+  "title_en": "The 18th",
+  "prompt_en": "What do people do on September 18th? Fondas, barbecue, cueca?"
+ },
+ {
+  "type": "chile",
+  "title": "El asado",
+  "prompt": "Explica cómo se prepara un buen asado chileno, paso a paso.",
+  "title_en": "The barbecue",
+  "prompt_en": "Explain how to make a good Chilean barbecue, step by step."
+ },
+ {
+  "type": "chile",
+  "title": "La feria",
+  "prompt": "Describe una visita a la feria: qué compras, cómo regateas, qué ves.",
+  "title_en": "The street market",
+  "prompt_en": "Describe a visit to the street market: what you buy, how you haggle, what you see."
+ },
+ {
+  "type": "chile",
+  "title": "Los temblores",
+  "prompt": "¿Qué haces cuando tiembla? ¿Cómo se vive con los temblores en Chile?",
+  "title_en": "Earthquakes",
+  "prompt_en": "What do you do when the ground shakes? What's it like living with tremors in Chile?"
+ },
+ {
+  "type": "chile",
+  "title": "El sur",
+  "prompt": "Si alguien va al sur de Chile, ¿qué tiene que ver y probar?",
+  "title_en": "The south",
+  "prompt_en": "If someone goes to southern Chile, what do they have to see and try?"
+ },
+ {
+  "type": "chile",
+  "title": "La comida chilena",
+  "prompt": "¿Cuál es tu comida chilena favorita y cuál no te gusta nada?",
+  "title_en": "Chilean food",
+  "prompt_en": "What's your favorite Chilean food, and which one do you not like at all?"
+ },
+ {
+  "type": "chile",
+  "title": "Hablar chileno",
+  "prompt": "¿Qué chilenismos te costó entender al principio? Da ejemplos.",
+  "title_en": "Speaking Chilean",
+  "prompt_en": "Which Chilean expressions were hard to understand at first? Give examples."
+ },
+ {
+  "type": "cotidiano",
+  "title": "Un domingo",
+  "prompt": "¿Cómo es un domingo típico para ti, desde que te levantas?",
+  "title_en": "A Sunday",
+  "prompt_en": "What's a typical Sunday like for you, from the moment you get up?"
+ },
+ {
+  "type": "cotidiano",
+  "title": "Tu barrio",
+  "prompt": "Describe tu barrio: las calles, los negocios, la gente.",
+  "title_en": "Your neighborhood",
+  "prompt_en": "Describe your neighborhood: the streets, the shops, the people."
+ },
+ {
+  "type": "cotidiano",
+  "title": "Cocinar",
+  "prompt": "¿Qué plato sabes cocinar bien? Explica cómo se hace.",
+  "title_en": "Cooking",
+  "prompt_en": "Which dish can you cook well? Explain how it's made."
+ },
+ {
+  "type": "cotidiano",
+  "title": "El supermercado",
+  "prompt": "Cuenta tu última ida al supermercado. ¿Qué compraste y por qué?",
+  "title_en": "The supermarket",
+  "prompt_en": "Tell me about your last trip to the supermarket. What did you buy and why?"
+ },
+ {
+  "type": "cotidiano",
+  "title": "Tu pieza",
+  "prompt": "Describe tu pieza o tu lugar favorito de la casa.",
+  "title_en": "Your room",
+  "prompt_en": "Describe your room or your favorite spot at home."
+ },
+ {
+  "type": "cotidiano",
+  "title": "El trabajo",
+  "prompt": "¿Cómo es un día normal de trabajo o de estudio para ti?",
+  "title_en": "Work",
+  "prompt_en": "What's a normal day of work or study like for you?"
+ },
+ {
+  "type": "cotidiano",
+  "title": "El clima",
+  "prompt": "¿Qué tiempo hace hoy? ¿Qué estación del año te gusta más?",
+  "title_en": "The weather",
+  "prompt_en": "What's the weather like today? Which season do you like best?"
+ },
+ {
+  "type": "cotidiano",
+  "title": "Hacer deporte",
+  "prompt": "¿Qué deporte o actividad física haces? ¿Cómo empezaste?",
+  "title_en": "Doing sport",
+  "prompt_en": "What sport or physical activity do you do? How did you start?"
+ },
+ {
+  "type": "cotidiano",
+  "title": "El parque",
+  "prompt": "Describe un parque que te guste y lo que la gente hace allí.",
+  "title_en": "The park",
+  "prompt_en": "Describe a park you like and what people do there."
+ },
+ {
+  "type": "cotidiano",
+  "title": "Las compras",
+  "prompt": "¿Te gusta ir de compras o lo odias? ¿Compras por internet?",
+  "title_en": "Shopping",
+  "prompt_en": "Do you like going shopping or do you hate it? Do you buy online?"
+ },
+ {
+  "type": "opinion",
+  "title": "Ciudad o campo",
+  "prompt": "¿Es mejor vivir en la ciudad o en el campo? ¿Por qué?",
+  "title_en": "City or country",
+  "prompt_en": "Is it better to live in the city or the countryside? Why?"
+ },
+ {
+  "type": "opinion",
+  "title": "Las redes sociales",
+  "prompt": "¿Las redes sociales nos acercan o nos aíslan?",
+  "title_en": "Social media",
+  "prompt_en": "Does social media bring us together or isolate us?"
+ },
+ {
+  "type": "opinion",
+  "title": "Trabajar desde casa",
+  "prompt": "¿Prefieres trabajar desde la casa o en una oficina?",
+  "title_en": "Working from home",
+  "prompt_en": "Do you prefer working from home or in an office?"
+ },
+ {
+  "type": "opinion",
+  "title": "Aprender idiomas",
+  "prompt": "¿Cuál es la mejor manera de aprender un idioma?",
+  "title_en": "Learning languages",
+  "prompt_en": "What's the best way to learn a language?"
+ },
+ {
+  "type": "opinion",
+  "title": "El turismo",
+  "prompt": "¿El turismo ayuda o perjudica a lugares como Valparaíso o la Patagonia?",
+  "title_en": "Tourism",
+  "prompt_en": "Does tourism help or hurt places like Valparaíso or Patagonia?"
+ },
+ {
+  "type": "opinion",
+  "title": "La plata",
+  "prompt": "¿El dinero hace la felicidad? Da tu opinión con ejemplos.",
+  "title_en": "Money",
+  "prompt_en": "Does money buy happiness? Give your opinion with examples."
+ },
+ {
+  "type": "opinion",
+  "title": "Comer carne",
+  "prompt": "¿Deberíamos comer menos carne? ¿Por qué sí o por qué no?",
+  "title_en": "Eating meat",
+  "prompt_en": "Should we eat less meat? Why or why not?"
+ },
+ {
+  "type": "opinion",
+  "title": "Vivir en el extranjero",
+  "prompt": "¿Qué es lo más difícil de vivir en otro país?",
+  "title_en": "Living abroad",
+  "prompt_en": "What's the hardest thing about living in another country?"
+ },
+ {
+  "type": "opinion",
+  "title": "La tecnología",
+  "prompt": "¿Qué invento de los últimos veinte años cambió más tu vida?",
+  "title_en": "Technology",
+  "prompt_en": "Which invention of the last twenty years changed your life the most?"
+ },
+ {
+  "type": "opinion",
+  "title": "Las vacaciones",
+  "prompt": "¿Vacaciones tranquilas en la playa o un viaje lleno de aventuras?",
+  "title_en": "Holidays",
+  "prompt_en": "A quiet beach holiday or a trip full of adventures?"
+ },
+ {
+  "type": "cuenta",
+  "title": "Un viaje",
+  "prompt": "Cuenta un viaje que nunca vas a olvidar.",
+  "title_en": "A trip",
+  "prompt_en": "Tell me about a trip you'll never forget."
+ },
+ {
+  "type": "cuenta",
+  "title": "Un malentendido",
+  "prompt": "Cuenta una vez que no entendiste algo en español y pasó algo chistoso.",
+  "title_en": "A misunderstanding",
+  "prompt_en": "Tell me about a time you didn't understand something in Spanish and something funny happened."
+ },
+ {
+  "type": "cuenta",
+  "title": "Tu infancia",
+  "prompt": "Cuenta un recuerdo bonito de cuando eras niño o niña.",
+  "title_en": "Your childhood",
+  "prompt_en": "Share a happy memory from when you were a child."
+ },
+ {
+  "type": "cuenta",
+  "title": "Un día desastroso",
+  "prompt": "Cuenta un día en que todo salió mal.",
+  "title_en": "A disastrous day",
+  "prompt_en": "Tell me about a day when everything went wrong."
+ },
+ {
+  "type": "cuenta",
+  "title": "Una persona importante",
+  "prompt": "Cuenta cómo conociste a alguien importante en tu vida.",
+  "title_en": "An important person",
+  "prompt_en": "Tell me how you met someone important in your life."
+ },
+ {
+  "type": "cuenta",
+  "title": "Tu llegada a Chile",
+  "prompt": "Cuenta cómo fueron tus primeros días en Chile.",
+  "title_en": "Arriving in Chile",
+  "prompt_en": "Tell me what your first days in Chile were like."
+ },
+ {
+  "type": "cuenta",
+  "title": "Una sorpresa",
+  "prompt": "Cuenta la mejor sorpresa que te han dado o que diste.",
+  "title_en": "A surprise",
+  "prompt_en": "Tell me about the best surprise you've received or given."
+ },
+ {
+  "type": "cuenta",
+  "title": "Una película",
+  "prompt": "Cuenta la historia de una película o serie que te gustó.",
+  "title_en": "A film",
+  "prompt_en": "Tell the story of a film or series you liked."
+ },
+ {
+  "type": "cuenta",
+  "title": "Un susto",
+  "prompt": "Cuenta una vez que tuviste mucho miedo.",
+  "title_en": "A scare",
+  "prompt_en": "Tell me about a time you were really scared."
+ },
+ {
+  "type": "cuenta",
+  "title": "Ayer",
+  "prompt": "Cuenta todo lo que hiciste ayer, con el mayor detalle posible.",
+  "title_en": "Yesterday",
+  "prompt_en": "Tell me everything you did yesterday, in as much detail as you can."
+ }
+]

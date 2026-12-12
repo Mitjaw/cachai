@@ -1,0 +1,2973 @@
+[
+ {
+  "key": "everyday",
+  "name": "Everyday life",
+  "words": [
+   {
+    "es": "ser",
+    "en": "to be (permanent)",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Mi familia anfitriona es de Valdivia.",
+    "example_en": "My host family is from Valdivia."
+   },
+   {
+    "es": "estar",
+    "en": "to be (state, location)",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Estoy cansado después de la clase.",
+    "example_en": "I'm tired after class."
+   },
+   {
+    "es": "tener",
+    "en": "to have",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Tengo clases todos los días menos el domingo.",
+    "example_en": "I have classes every day except Sunday."
+   },
+   {
+    "es": "hacer",
+    "en": "to do, to make",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Hago la tarea antes de cenar.",
+    "example_en": "I do my homework before dinner."
+   },
+   {
+    "es": "ir",
+    "en": "to go",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Voy a la universidad en micro.",
+    "example_en": "I go to university by bus."
+   },
+   {
+    "es": "poder",
+    "en": "can, to be able to",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "No puedo salir, tengo que estudiar.",
+    "example_en": "I can't go out, I have to study."
+   },
+   {
+    "es": "la pieza",
+    "en": "bedroom (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Mi pieza da al patio.",
+    "example_en": "My bedroom looks onto the yard."
+   },
+   {
+    "es": "el living",
+    "en": "living room (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Vemos tele en el living después de la once.",
+    "example_en": "We watch TV in the living room after once."
+   },
+   {
+    "es": "el baño",
+    "en": "bathroom",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El baño está al fondo del pasillo.",
+    "example_en": "The bathroom is at the end of the hall."
+   },
+   {
+    "es": "las llaves",
+    "en": "keys",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "¿Has visto mis llaves? No las encuentro.",
+    "example_en": "Have you seen my keys? I can't find them."
+   },
+   {
+    "es": "el celular",
+    "en": "mobile phone",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Se me quedó el celular en la casa.",
+    "example_en": "I left my phone at home."
+   },
+   {
+    "es": "el cargador",
+    "en": "charger",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "¿Me prestas el cargador? Tengo poca batería.",
+    "example_en": "Can I borrow your charger? My battery's low."
+   },
+   {
+    "es": "la ropa",
+    "en": "clothes",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Tengo que lavar la ropa este fin de semana.",
+    "example_en": "I have to do the laundry this weekend."
+   },
+   {
+    "es": "el vecino / la vecina",
+    "en": "neighbour",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "La vecina nos trajo un queque.",
+    "example_en": "The neighbour brought us a cake."
+   },
+   {
+    "es": "el horario",
+    "en": "schedule, timetable",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Mi horario cambia todos los semestres.",
+    "example_en": "My timetable changes every semester."
+   },
+   {
+    "es": "el fin de semana",
+    "en": "weekend",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El fin de semana vamos a la playa.",
+    "example_en": "At the weekend we're going to the beach."
+   },
+   {
+    "es": "levantarse",
+    "en": "to get up",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me levanto a las siete casi todos los días.",
+    "example_en": "I get up at seven almost every day."
+   },
+   {
+    "es": "acostarse",
+    "en": "to go to bed",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me acuesto tarde los viernes.",
+    "example_en": "I go to bed late on Fridays."
+   },
+   {
+    "es": "ducharse",
+    "en": "to take a shower",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me ducho en la mañana antes de salir.",
+    "example_en": "I shower in the morning before going out."
+   },
+   {
+    "es": "quedarse",
+    "en": "to stay",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Hoy me quedo en la casa, llueve mucho.",
+    "example_en": "Today I'm staying home, it's pouring."
+   },
+   {
+    "es": "olvidar",
+    "en": "to forget",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Olvidé el paraguas en la micro.",
+    "example_en": "I forgot my umbrella on the bus."
+   },
+   {
+    "es": "cansado",
+    "en": "tired",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Estoy muerto de cansado después del trabajo.",
+    "example_en": "I'm dead tired after work."
+   },
+   {
+    "es": "ocupado",
+    "en": "busy",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Esta semana estoy súper ocupado.",
+    "example_en": "This week I'm really busy."
+   },
+   {
+    "es": "temprano",
+    "en": "early",
+    "word_type": "adverb",
+    "is_chilenismo": false,
+    "example_es": "Mañana tengo que salir temprano.",
+    "example_en": "Tomorrow I have to leave early."
+   },
+   {
+    "es": "todavía",
+    "en": "still, yet",
+    "word_type": "adverb",
+    "is_chilenismo": false,
+    "example_es": "Todavía no he desayunado.",
+    "example_en": "I still haven't had breakfast."
+   },
+   {
+    "es": "ya",
+    "en": "already; now",
+    "word_type": "adverb",
+    "is_chilenismo": false,
+    "example_es": "Ya terminé, ¿vamos?",
+    "example_en": "I'm done already, shall we go?"
+   },
+   {
+    "es": "¿cómo estái?",
+    "en": "how are you? (Chile, informal)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "¡Hola! ¿Cómo estái? Tanto tiempo.",
+    "example_en": "Hi! How are you? Long time no see."
+   },
+   {
+    "es": "tanto tiempo",
+    "en": "long time no see",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "¡Tanto tiempo! ¿Qué ha sido de tu vida?",
+    "example_en": "Long time no see! What have you been up to?"
+   },
+   {
+    "es": "me da lo mismo",
+    "en": "I don't mind, it's all the same to me",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "¿Pizza o sushi? Me da lo mismo.",
+    "example_en": "Pizza or sushi? I don't mind."
+   },
+   {
+    "es": "¿te tinca?",
+    "en": "do you fancy it? (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Vamos al cine en la tarde, ¿te tinca?",
+    "example_en": "Let's go to the cinema this afternoon, fancy it?"
+   }
+  ],
+  "order_index": 10
+ },
+ {
+  "key": "other-basics",
+  "name": "Other · basics",
+  "words": [
+   {
+    "es": "la cosa",
+    "en": "thing",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Necesito comprar un par de cosas.",
+    "example_en": "I need to buy a couple of things."
+   },
+   {
+    "es": "el lugar",
+    "en": "place",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Este es mi lugar favorito de la ciudad.",
+    "example_en": "This is my favourite place in the city."
+   },
+   {
+    "es": "la vez",
+    "en": "time, occasion",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Es la primera vez que vengo al sur.",
+    "example_en": "It's the first time I've come to the south."
+   },
+   {
+    "es": "el rato",
+    "en": "a while",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Espérame un rato, ya bajo.",
+    "example_en": "Wait for me a moment, I'm coming down."
+   },
+   {
+    "es": "la idea",
+    "en": "idea",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "¡Qué buena idea ir a la playa!",
+    "example_en": "What a good idea to go to the beach!"
+   },
+   {
+    "es": "el problema",
+    "en": "problem",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "No hay problema, te ayudo.",
+    "example_en": "No problem, I'll help you."
+   },
+   {
+    "es": "la manera",
+    "en": "way, manner",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Esa es la mejor manera de aprender.",
+    "example_en": "That's the best way to learn."
+   },
+   {
+    "es": "parecer",
+    "en": "to seem",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me parece difícil el subjuntivo todavía.",
+    "example_en": "The subjunctive still seems hard to me."
+   },
+   {
+    "es": "pasar",
+    "en": "to happen; to pass by",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "¿Qué pasó en la clase de hoy?",
+    "example_en": "What happened in class today?"
+   },
+   {
+    "es": "quedar",
+    "en": "to be located; to be left",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "¿Dónde queda la estación?",
+    "example_en": "Where is the station?"
+   },
+   {
+    "es": "raro",
+    "en": "strange, weird",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Qué raro, la micro no ha pasado.",
+    "example_en": "How strange, the bus hasn't come."
+   },
+   {
+    "es": "distinto",
+    "en": "different",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "El español de Chile es muy distinto.",
+    "example_en": "Chilean Spanish is very different."
+   },
+   {
+    "es": "listo",
+    "en": "ready; done, sorted",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "¿Estás listo? Ya nos vamos.",
+    "example_en": "Are you ready? We're leaving."
+   },
+   {
+    "es": "casi",
+    "en": "almost",
+    "word_type": "adverb",
+    "is_chilenismo": false,
+    "example_es": "Casi pierdo el vuelo.",
+    "example_en": "I almost missed the flight."
+   },
+   {
+    "es": "a veces",
+    "en": "sometimes",
+    "word_type": "adverb",
+    "is_chilenismo": false,
+    "example_es": "A veces sueño en español.",
+    "example_en": "Sometimes I dream in Spanish."
+   },
+   {
+    "es": "a lo mejor",
+    "en": "maybe, perhaps",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "A lo mejor vamos al cine en la noche.",
+    "example_en": "Maybe we'll go to the cinema tonight."
+   },
+   {
+    "es": "tener ganas de",
+    "en": "to feel like",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Tengo ganas de comer sushi.",
+    "example_en": "I feel like eating sushi."
+   }
+  ],
+  "order_index": 20
+ },
+ {
+  "key": "connectors",
+  "name": "Connectors",
+  "words": [
+   {
+    "es": "pero",
+    "en": "but",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Quería salir, pero estaba lloviendo.",
+    "example_en": "I wanted to go out, but it was raining."
+   },
+   {
+    "es": "sin embargo",
+    "en": "however",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Es caro; sin embargo, vale la pena.",
+    "example_en": "It's expensive; however, it's worth it."
+   },
+   {
+    "es": "además",
+    "en": "besides, also",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Además de estudiar, trabajo los fines de semana.",
+    "example_en": "Besides studying, I work at weekends."
+   },
+   {
+    "es": "entonces",
+    "en": "so, then",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "No pasó la micro, entonces me fui caminando.",
+    "example_en": "The bus didn't come, so I walked."
+   },
+   {
+    "es": "por eso",
+    "en": "that's why",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Llovió toda la noche, por eso el río está alto.",
+    "example_en": "It rained all night, that's why the river is high."
+   },
+   {
+    "es": "aunque",
+    "en": "although, even if",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Voy a ir aunque haga frío.",
+    "example_en": "I'll go even if it's cold."
+   },
+   {
+    "es": "o sea",
+    "en": "I mean, in other words",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Llego a las ocho, o sea, después de la once.",
+    "example_en": "I'll arrive at eight, I mean, after once."
+   },
+   {
+    "es": "igual",
+    "en": "anyway, still (Chile)",
+    "word_type": "connector",
+    "is_chilenismo": true,
+    "example_es": "Estaba cansado, pero igual fui al carrete.",
+    "example_en": "I was tired, but I went to the party anyway."
+   },
+   {
+    "es": "de hecho",
+    "en": "in fact",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "No es lejos; de hecho, se puede ir a pie.",
+    "example_en": "It's not far; in fact, you can walk."
+   },
+   {
+    "es": "en cambio",
+    "en": "on the other hand",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Mi hermano es tranquilo; en cambio, yo soy muy inquieto.",
+    "example_en": "My brother is calm; I, on the other hand, am restless."
+   },
+   {
+    "es": "por lo tanto",
+    "en": "therefore",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "No tengo clases, por lo tanto puedo ayudarte.",
+    "example_en": "I don't have class, so I can help you."
+   },
+   {
+    "es": "mientras",
+    "en": "while",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Escucho podcasts mientras cocino.",
+    "example_en": "I listen to podcasts while I cook."
+   },
+   {
+    "es": "en cuanto",
+    "en": "as soon as",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Te llamo en cuanto llegue a la casa.",
+    "example_en": "I'll call you as soon as I get home."
+   },
+   {
+    "es": "a pesar de",
+    "en": "despite",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Salimos a pesar de la lluvia.",
+    "example_en": "We went out despite the rain."
+   },
+   {
+    "es": "ya que",
+    "en": "since, given that",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Ya que estás aquí, quédate a tomar once.",
+    "example_en": "Since you're here, stay for once."
+   },
+   {
+    "es": "al final",
+    "en": "in the end",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Al final no fuimos a la playa.",
+    "example_en": "In the end we didn't go to the beach."
+   },
+   {
+    "es": "por un lado... por otro lado",
+    "en": "on the one hand... on the other",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Por un lado me gusta el sur; por otro lado, extraño el sol.",
+    "example_en": "On the one hand I like the south; on the other, I miss the sun."
+   },
+   {
+    "es": "en primer lugar",
+    "en": "first of all",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "En primer lugar, quiero darles las gracias.",
+    "example_en": "First of all, I want to thank you."
+   },
+   {
+    "es": "después",
+    "en": "afterwards, then",
+    "word_type": "adverb",
+    "is_chilenismo": false,
+    "example_es": "Primero almorzamos y después fuimos al parque.",
+    "example_en": "First we had lunch and then we went to the park."
+   },
+   {
+    "es": "mientras tanto",
+    "en": "meanwhile",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Mientras tanto, yo preparo el té.",
+    "example_en": "Meanwhile, I'll make the tea."
+   },
+   {
+    "es": "sino",
+    "en": "but rather",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "No es alemán, sino austriaco.",
+    "example_en": "He's not German but Austrian."
+   },
+   {
+    "es": "así que",
+    "en": "so",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Se cortó la luz, así que cenamos con velas.",
+    "example_en": "The power went out, so we had dinner by candlelight."
+   },
+   {
+    "es": "como que",
+    "en": "like, kind of (filler)",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Es como que no me entendió nada.",
+    "example_en": "It's like he didn't understand a thing."
+   },
+   {
+    "es": "la verdad es que",
+    "en": "the truth is",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "La verdad es que no me gusta el invierno.",
+    "example_en": "The truth is I don't like winter."
+   },
+   {
+    "es": "por ejemplo",
+    "en": "for example",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "Me gustan las frutas del sur, por ejemplo, las murtas.",
+    "example_en": "I like southern fruits, for example, murta berries."
+   },
+   {
+    "es": "en realidad",
+    "en": "actually, really",
+    "word_type": "adverb",
+    "is_chilenismo": false,
+    "example_es": "En realidad, prefiero quedarme en la casa.",
+    "example_en": "Actually, I'd rather stay home."
+   },
+   {
+    "es": "en resumen",
+    "en": "in short",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "En resumen, fue un viaje increíble.",
+    "example_en": "In short, it was an amazing trip."
+   },
+   {
+    "es": "apenas",
+    "en": "as soon as; barely",
+    "word_type": "adverb",
+    "is_chilenismo": false,
+    "example_es": "Apenas llegué, empezó a llover.",
+    "example_en": "As soon as I arrived, it started to rain."
+   },
+   {
+    "es": "de todas formas",
+    "en": "anyway, in any case",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "De todas formas, te aviso mañana.",
+    "example_en": "In any case, I'll let you know tomorrow."
+   },
+   {
+    "es": "o sea que",
+    "en": "so (conclusion)",
+    "word_type": "connector",
+    "is_chilenismo": false,
+    "example_es": "¿O sea que no vienes mañana?",
+    "example_en": "So you're not coming tomorrow?"
+   }
+  ],
+  "order_index": 30
+ },
+ {
+  "key": "people",
+  "name": "People & feelings",
+  "words": [
+   {
+    "es": "la familia anfitriona",
+    "en": "host family",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Mi familia anfitriona me trata como a un hijo.",
+    "example_en": "My host family treats me like a son."
+   },
+   {
+    "es": "el pololo / la polola",
+    "en": "boyfriend / girlfriend (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Mi polola es de Concepción.",
+    "example_en": "My girlfriend is from Concepción."
+   },
+   {
+    "es": "el amigo / la amiga",
+    "en": "friend",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Una amiga me invitó a su cumpleaños.",
+    "example_en": "A friend invited me to her birthday."
+   },
+   {
+    "es": "el compañero / la compañera",
+    "en": "classmate, colleague",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Mis compañeros de curso son muy buena onda.",
+    "example_en": "My classmates are really nice."
+   },
+   {
+    "es": "los papás",
+    "en": "parents",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Mis papás vienen a visitarme en enero.",
+    "example_en": "My parents are coming to visit me in January."
+   },
+   {
+    "es": "el hermano / la hermana",
+    "en": "brother / sister",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Mi hermana menor estudia medicina.",
+    "example_en": "My younger sister studies medicine."
+   },
+   {
+    "es": "la guagua",
+    "en": "baby (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "La guagua está durmiendo, no hagas ruido.",
+    "example_en": "The baby is sleeping, don't make noise."
+   },
+   {
+    "es": "el cabro chico",
+    "en": "kid (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Los cabros chicos juegan en la plaza.",
+    "example_en": "The kids are playing in the square."
+   },
+   {
+    "es": "el carácter",
+    "en": "personality, temper",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Mi abuela tiene un carácter fuerte.",
+    "example_en": "My grandmother has a strong personality."
+   },
+   {
+    "es": "simpático",
+    "en": "nice, friendly",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "El vecino es muy simpático.",
+    "example_en": "The neighbour is very friendly."
+   },
+   {
+    "es": "tímido",
+    "en": "shy",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Al principio era tímido para hablar español.",
+    "example_en": "At first I was shy about speaking Spanish."
+   },
+   {
+    "es": "pesado",
+    "en": "annoying, unpleasant (person)",
+    "word_type": "adjective",
+    "is_chilenismo": true,
+    "example_es": "No seas pesado, déjalo tranquilo.",
+    "example_en": "Don't be annoying, leave him alone."
+   },
+   {
+    "es": "contento",
+    "en": "happy, pleased",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Estoy contento con mi progreso.",
+    "example_en": "I'm happy with my progress."
+   },
+   {
+    "es": "preocupado",
+    "en": "worried",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Estoy preocupado por el examen.",
+    "example_en": "I'm worried about the exam."
+   },
+   {
+    "es": "nervioso",
+    "en": "nervous",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Me pongo nervioso cuando hablo en público.",
+    "example_en": "I get nervous when I speak in public."
+   },
+   {
+    "es": "enojado",
+    "en": "angry",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Mi mamá estaba enojada porque llegué tarde.",
+    "example_en": "My mum was angry because I came home late."
+   },
+   {
+    "es": "sentir",
+    "en": "to feel",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Siento que hablo mejor cada semana.",
+    "example_en": "I feel I speak better every week."
+   },
+   {
+    "es": "extrañar",
+    "en": "to miss (someone, something)",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Extraño la comida alemana a veces.",
+    "example_en": "I miss German food sometimes."
+   },
+   {
+    "es": "preocuparse",
+    "en": "to worry",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "No te preocupes, todo va a salir bien.",
+    "example_en": "Don't worry, everything will be fine."
+   },
+   {
+    "es": "alegrarse",
+    "en": "to be glad",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me alegro mucho de verte.",
+    "example_en": "I'm really glad to see you."
+   },
+   {
+    "es": "enojarse",
+    "en": "to get angry",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me enojo cuando pierdo la micro.",
+    "example_en": "I get annoyed when I miss the bus."
+   },
+   {
+    "es": "llevarse bien",
+    "en": "to get along well",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Me llevo muy bien con mi hermana anfitriona.",
+    "example_en": "I get along really well with my host sister."
+   },
+   {
+    "es": "confiar en",
+    "en": "to trust",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Confío en mis amigos para todo.",
+    "example_en": "I trust my friends with everything."
+   },
+   {
+    "es": "pelear",
+    "en": "to fight, to argue",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Mis hermanos pelean por el control remoto.",
+    "example_en": "My brothers fight over the remote."
+   },
+   {
+    "es": "juntarse",
+    "en": "to meet up, to get together",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Nos juntamos en la plaza antes de clases.",
+    "example_en": "We meet up in the square before class."
+   },
+   {
+    "es": "echar de menos",
+    "en": "to miss",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Echo de menos a mis amigos de Alemania.",
+    "example_en": "I miss my friends from Germany."
+   },
+   {
+    "es": "me cae bien",
+    "en": "I like him/her (as a person)",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Tu primo me cae súper bien.",
+    "example_en": "I really like your cousin."
+   },
+   {
+    "es": "estar de buen ánimo",
+    "en": "to be in a good mood",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Hoy estoy de buen ánimo, salió el sol.",
+    "example_en": "I'm in a good mood today, the sun came out."
+   },
+   {
+    "es": "buena onda",
+    "en": "nice, cool (person)",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Mi profe es súper buena onda.",
+    "example_en": "My teacher is really nice."
+   },
+   {
+    "es": "estar chato",
+    "en": "to be fed up (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Estoy chato de tanta lluvia.",
+    "example_en": "I'm fed up with all this rain."
+   }
+  ],
+  "order_index": 40
+ },
+ {
+  "key": "kitchen",
+  "name": "Kitchen",
+  "words": [
+   {
+    "es": "la olla",
+    "en": "pot, saucepan",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Pon la olla con agua a hervir.",
+    "example_en": "Put the pot of water on to boil."
+   },
+   {
+    "es": "el sartén",
+    "en": "frying pan",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Calienta el aceite en el sartén.",
+    "example_en": "Heat the oil in the frying pan."
+   },
+   {
+    "es": "la tabla de picar",
+    "en": "chopping board",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Usa la tabla de picar para la cebolla.",
+    "example_en": "Use the chopping board for the onion."
+   },
+   {
+    "es": "el cuchillo",
+    "en": "knife",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Este cuchillo no corta nada.",
+    "example_en": "This knife doesn't cut at all."
+   },
+   {
+    "es": "el cucharón",
+    "en": "ladle",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Sirve la cazuela con el cucharón.",
+    "example_en": "Serve the cazuela with the ladle."
+   },
+   {
+    "es": "el horno",
+    "en": "oven",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El pan está listo en el horno.",
+    "example_en": "The bread is ready in the oven."
+   },
+   {
+    "es": "la cocina a gas",
+    "en": "gas stove",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Prende la cocina a gas con cuidado.",
+    "example_en": "Light the gas stove carefully."
+   },
+   {
+    "es": "el hervidor",
+    "en": "electric kettle",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Enciende el hervidor para el té.",
+    "example_en": "Switch on the kettle for the tea."
+   },
+   {
+    "es": "el refrigerador",
+    "en": "fridge",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Guarda la leche en el refrigerador.",
+    "example_en": "Put the milk in the fridge."
+   },
+   {
+    "es": "el lavaplatos",
+    "en": "kitchen sink (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Deja los platos en el lavaplatos.",
+    "example_en": "Leave the plates in the sink."
+   },
+   {
+    "es": "la loza",
+    "en": "the dishes (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Me toca lavar la loza después de comer.",
+    "example_en": "It's my turn to wash the dishes after eating."
+   },
+   {
+    "es": "el paño de cocina",
+    "en": "tea towel",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Seca los vasos con el paño de cocina.",
+    "example_en": "Dry the glasses with the tea towel."
+   },
+   {
+    "es": "la palta",
+    "en": "avocado (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Me encanta el pan con palta al desayuno.",
+    "example_en": "I love bread with avocado for breakfast."
+   },
+   {
+    "es": "el choclo",
+    "en": "sweetcorn (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "En verano hacemos humitas con choclo.",
+    "example_en": "In summer we make humitas with corn."
+   },
+   {
+    "es": "la marraqueta",
+    "en": "crusty bread roll (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Compré marraquetas calientes en la panadería.",
+    "example_en": "I bought warm bread rolls at the bakery."
+   },
+   {
+    "es": "el pebre",
+    "en": "Chilean salsa (tomato, onion, coriander)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "No hay asado sin pebre.",
+    "example_en": "There's no barbecue without pebre."
+   },
+   {
+    "es": "el aliño",
+    "en": "seasoning, dressing",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "A la ensalada le falta aliño.",
+    "example_en": "The salad needs more dressing."
+   },
+   {
+    "es": "la cebolla",
+    "en": "onion",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Pica la cebolla bien finita.",
+    "example_en": "Chop the onion really finely."
+   },
+   {
+    "es": "el ajo",
+    "en": "garlic",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Le puse dos dientes de ajo a la salsa.",
+    "example_en": "I put two cloves of garlic in the sauce."
+   },
+   {
+    "es": "la receta",
+    "en": "recipe",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Mi mamá anfitriona me pasó su receta de empanadas.",
+    "example_en": "My host mum gave me her empanada recipe."
+   },
+   {
+    "es": "cocinar",
+    "en": "to cook",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Cocino con mi familia anfitriona los domingos.",
+    "example_en": "I cook with my host family on Sundays."
+   },
+   {
+    "es": "pelar",
+    "en": "to peel",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Pelo las papas para la cazuela.",
+    "example_en": "I peel the potatoes for the cazuela."
+   },
+   {
+    "es": "picar",
+    "en": "to chop; to snack (Chile)",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Pico cebolla para el pebre.",
+    "example_en": "I chop onion for the pebre."
+   },
+   {
+    "es": "hervir",
+    "en": "to boil",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Hiervo agua para el mate.",
+    "example_en": "I boil water for the mate."
+   },
+   {
+    "es": "freír",
+    "en": "to fry",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Freímos sopaipillas los días de lluvia.",
+    "example_en": "We fry sopaipillas on rainy days."
+   },
+   {
+    "es": "revolver",
+    "en": "to stir",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Revuelvo la sopa para que no se pegue.",
+    "example_en": "I stir the soup so it doesn't stick."
+   },
+   {
+    "es": "hornear",
+    "en": "to bake",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Horneo pan amasado los sábados.",
+    "example_en": "I bake homemade bread on Saturdays."
+   },
+   {
+    "es": "poner la mesa",
+    "en": "to set the table",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "¿Me ayudas a poner la mesa?",
+    "example_en": "Can you help me set the table?"
+   },
+   {
+    "es": "a fuego lento",
+    "en": "on a low heat",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Deja la cazuela a fuego lento una hora.",
+    "example_en": "Leave the cazuela on a low heat for an hour."
+   },
+   {
+    "es": "quedó rico",
+    "en": "it turned out delicious",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "¡Te quedó muy rico el pastel de choclo!",
+    "example_en": "Your pastel de choclo turned out delicious!"
+   }
+  ],
+  "order_index": 50
+ },
+ {
+  "key": "town",
+  "name": "Around town",
+  "words": [
+   {
+    "es": "la micro",
+    "en": "city bus (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Tomo la micro en la esquina.",
+    "example_en": "I take the bus at the corner."
+   },
+   {
+    "es": "el paradero",
+    "en": "bus stop (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Te espero en el paradero frente al banco.",
+    "example_en": "I'll wait for you at the bus stop opposite the bank."
+   },
+   {
+    "es": "el metro",
+    "en": "underground, metro",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "En hora punta el metro va lleno.",
+    "example_en": "At rush hour the metro is packed."
+   },
+   {
+    "es": "la tarjeta Bip!",
+    "en": "Santiago transport card",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Tengo que cargar la Bip! antes de subir.",
+    "example_en": "I have to top up my Bip! card before getting on."
+   },
+   {
+    "es": "la esquina",
+    "en": "corner",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "La panadería está en la esquina.",
+    "example_en": "The bakery is on the corner."
+   },
+   {
+    "es": "la cuadra",
+    "en": "block (of a street)",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El supermercado está a tres cuadras.",
+    "example_en": "The supermarket is three blocks away."
+   },
+   {
+    "es": "la vereda",
+    "en": "pavement, sidewalk (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Camina por la vereda, no por la calle.",
+    "example_en": "Walk on the pavement, not in the street."
+   },
+   {
+    "es": "el semáforo",
+    "en": "traffic light",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Dobla a la derecha en el semáforo.",
+    "example_en": "Turn right at the traffic light."
+   },
+   {
+    "es": "el taco",
+    "en": "traffic jam (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Había un taco terrible en la Alameda.",
+    "example_en": "There was a terrible traffic jam on the Alameda."
+   },
+   {
+    "es": "la feria",
+    "en": "street market",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Los sábados compro fruta en la feria.",
+    "example_en": "On Saturdays I buy fruit at the market."
+   },
+   {
+    "es": "el almacén",
+    "en": "corner shop",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Voy al almacén a comprar pan.",
+    "example_en": "I'm going to the corner shop for bread."
+   },
+   {
+    "es": "el centro",
+    "en": "town centre, downtown",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Nos juntamos en el centro a las seis.",
+    "example_en": "We're meeting downtown at six."
+   },
+   {
+    "es": "el barrio",
+    "en": "neighbourhood",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Mi barrio es tranquilo y tiene muchos árboles.",
+    "example_en": "My neighbourhood is quiet and has lots of trees."
+   },
+   {
+    "es": "la plaza",
+    "en": "square",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Los domingos hay música en la plaza.",
+    "example_en": "On Sundays there's music in the square."
+   },
+   {
+    "es": "el estacionamiento",
+    "en": "car park, parking space",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "No encontramos estacionamiento en el centro.",
+    "example_en": "We couldn't find parking downtown."
+   },
+   {
+    "es": "el colectivo",
+    "en": "shared taxi (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "El colectivo es más rápido que la micro.",
+    "example_en": "The shared taxi is faster than the bus."
+   },
+   {
+    "es": "bajarse",
+    "en": "to get off",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me bajo en el próximo paradero.",
+    "example_en": "I'm getting off at the next stop."
+   },
+   {
+    "es": "subirse",
+    "en": "to get on",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Súbete rápido, que la micro se va.",
+    "example_en": "Get on quick, the bus is leaving."
+   },
+   {
+    "es": "doblar",
+    "en": "to turn (a corner)",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Dobla a la izquierda en la próxima esquina.",
+    "example_en": "Turn left at the next corner."
+   },
+   {
+    "es": "cruzar",
+    "en": "to cross",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Cruzo el puente para llegar a la universidad.",
+    "example_en": "I cross the bridge to get to university."
+   },
+   {
+    "es": "perderse",
+    "en": "to get lost",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me perdí en el centro el primer día.",
+    "example_en": "I got lost downtown on the first day."
+   },
+   {
+    "es": "atrasarse",
+    "en": "to be late",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me atrasé por culpa de la micro.",
+    "example_en": "I was late because of the bus."
+   },
+   {
+    "es": "cerca",
+    "en": "near, close by",
+    "word_type": "adverb",
+    "is_chilenismo": false,
+    "example_es": "¿Hay una farmacia cerca?",
+    "example_en": "Is there a pharmacy nearby?"
+   },
+   {
+    "es": "lejos",
+    "en": "far",
+    "word_type": "adverb",
+    "is_chilenismo": false,
+    "example_es": "La playa queda lejos del centro.",
+    "example_en": "The beach is far from the centre."
+   },
+   {
+    "es": "lleno",
+    "en": "full, packed",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "La micro venía llena, no pude subir.",
+    "example_en": "The bus was packed, I couldn't get on."
+   },
+   {
+    "es": "a la vuelta",
+    "en": "around the corner",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "El café está a la vuelta.",
+    "example_en": "The café is around the corner."
+   },
+   {
+    "es": "¿me deja en...?",
+    "en": "could you drop me at...?",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "¿Me deja en la esquina, por favor?",
+    "example_en": "Could you drop me at the corner, please?"
+   },
+   {
+    "es": "hora punta",
+    "en": "rush hour",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Evito el metro en hora punta.",
+    "example_en": "I avoid the metro at rush hour."
+   },
+   {
+    "es": "ir a pie",
+    "en": "to walk, to go on foot",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Si no pasa la micro, voy a pie.",
+    "example_en": "If the bus doesn't come, I'll walk."
+   },
+   {
+    "es": "ir de compras",
+    "en": "to go shopping",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Este sábado vamos de compras al mall.",
+    "example_en": "This Saturday we're going shopping at the mall."
+   }
+  ],
+  "order_index": 60
+ },
+ {
+  "key": "park",
+  "name": "Park",
+  "words": [
+   {
+    "es": "el parque",
+    "en": "park",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Los domingos vamos al parque con el perro.",
+    "example_en": "On Sundays we go to the park with the dog."
+   },
+   {
+    "es": "el banco",
+    "en": "bench",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Nos sentamos en un banco a la sombra.",
+    "example_en": "We sat on a bench in the shade."
+   },
+   {
+    "es": "el pasto",
+    "en": "grass (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Los niños juegan en el pasto.",
+    "example_en": "The kids play on the grass."
+   },
+   {
+    "es": "el columpio",
+    "en": "swing",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Mi sobrina quiere subirse al columpio.",
+    "example_en": "My niece wants to go on the swing."
+   },
+   {
+    "es": "el resbalín",
+    "en": "slide (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "El resbalín estaba mojado por la lluvia.",
+    "example_en": "The slide was wet from the rain."
+   },
+   {
+    "es": "el sendero",
+    "en": "path, trail",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Seguimos el sendero hasta la laguna.",
+    "example_en": "We followed the path to the lagoon."
+   },
+   {
+    "es": "la sombra",
+    "en": "shade, shadow",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Busquemos un lugar a la sombra.",
+    "example_en": "Let's find a spot in the shade."
+   },
+   {
+    "es": "el picnic",
+    "en": "picnic",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Hicimos un picnic con sándwiches y fruta.",
+    "example_en": "We had a picnic with sandwiches and fruit."
+   },
+   {
+    "es": "la pileta",
+    "en": "fountain (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Los niños mojan las manos en la pileta.",
+    "example_en": "The kids dip their hands in the fountain."
+   },
+   {
+    "es": "el quiosco",
+    "en": "kiosk",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Compramos un helado en el quiosco del parque.",
+    "example_en": "We bought an ice cream at the park kiosk."
+   },
+   {
+    "es": "el árbol",
+    "en": "tree",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Hay un árbol enorme en medio del parque.",
+    "example_en": "There's a huge tree in the middle of the park."
+   },
+   {
+    "es": "la hoja",
+    "en": "leaf",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "En otoño el suelo se llena de hojas.",
+    "example_en": "In autumn the ground fills with leaves."
+   },
+   {
+    "es": "el arbusto",
+    "en": "bush, shrub",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "La pelota quedó detrás de un arbusto.",
+    "example_en": "The ball ended up behind a bush."
+   },
+   {
+    "es": "el pájaro",
+    "en": "bird",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Los pájaros cantan temprano en la mañana.",
+    "example_en": "The birds sing early in the morning."
+   },
+   {
+    "es": "la paloma",
+    "en": "pigeon, dove",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Las palomas se acercan a la gente que come.",
+    "example_en": "The pigeons come up to people who are eating."
+   },
+   {
+    "es": "la correa",
+    "en": "leash",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "En el parque hay que llevar al perro con correa.",
+    "example_en": "In the park you have to keep your dog on a leash."
+   },
+   {
+    "es": "la cancha",
+    "en": "pitch, court",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Jugamos una pichanga en la cancha del parque.",
+    "example_en": "We played a kickabout on the park pitch."
+   },
+   {
+    "es": "la pichanga",
+    "en": "casual football game (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Los domingos hay pichanga con los vecinos.",
+    "example_en": "On Sundays there's a kickabout with the neighbours."
+   },
+   {
+    "es": "el basurero",
+    "en": "rubbish bin (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Bota los papeles en el basurero.",
+    "example_en": "Throw the paper in the bin."
+   },
+   {
+    "es": "el bebedero",
+    "en": "drinking fountain",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Llené la botella en el bebedero.",
+    "example_en": "I filled my bottle at the drinking fountain."
+   },
+   {
+    "es": "trotar",
+    "en": "to jog",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Troto tres vueltas al parque.",
+    "example_en": "I jog three laps around the park."
+   },
+   {
+    "es": "pasear",
+    "en": "to stroll, to go for a walk",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Paseamos por el parque después de almorzar.",
+    "example_en": "We took a stroll in the park after lunch."
+   },
+   {
+    "es": "patear",
+    "en": "to kick",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Los niños patean la pelota contra el muro.",
+    "example_en": "The kids kick the ball against the wall."
+   },
+   {
+    "es": "botar",
+    "en": "to throw away (Chile)",
+    "word_type": "verb",
+    "is_chilenismo": true,
+    "example_es": "No botes la basura en el pasto.",
+    "example_en": "Don't throw rubbish on the grass."
+   },
+   {
+    "es": "pasear al perro",
+    "en": "to walk the dog",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Paseo al perro antes del desayuno.",
+    "example_en": "I walk the dog before breakfast."
+   },
+   {
+    "es": "andar en bici",
+    "en": "to ride a bike",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Los sábados ando en bici por el parque.",
+    "example_en": "On Saturdays I ride my bike in the park."
+   },
+   {
+    "es": "tomar sol",
+    "en": "to sunbathe",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "La gente toma sol en el pasto.",
+    "example_en": "People sunbathe on the grass."
+   },
+   {
+    "es": "tirarse en el pasto",
+    "en": "to lie down on the grass",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Nos tiramos en el pasto a conversar.",
+    "example_en": "We lay down on the grass to chat."
+   },
+   {
+    "es": "tranquilo",
+    "en": "calm, quiet",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "A esta hora el parque está tranquilo.",
+    "example_en": "At this time the park is quiet."
+   },
+   {
+    "es": "al aire libre",
+    "en": "outdoors",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Me gusta hacer deporte al aire libre.",
+    "example_en": "I like doing sport outdoors."
+   }
+  ],
+  "order_index": 70
+ },
+ {
+  "key": "landscape",
+  "name": "Landscape",
+  "words": [
+   {
+    "es": "el paisaje",
+    "en": "landscape",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El paisaje del sur es impresionante.",
+    "example_en": "The landscape in the south is stunning."
+   },
+   {
+    "es": "la cordillera",
+    "en": "mountain range (the Andes)",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Desde Santiago se ve la cordillera nevada.",
+    "example_en": "From Santiago you can see the snowy Andes."
+   },
+   {
+    "es": "el cerro",
+    "en": "hill",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Subimos el cerro para ver la ciudad.",
+    "example_en": "We climbed the hill to see the city."
+   },
+   {
+    "es": "el volcán",
+    "en": "volcano",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El volcán Osorno parece un cono perfecto.",
+    "example_en": "The Osorno volcano looks like a perfect cone."
+   },
+   {
+    "es": "el lago",
+    "en": "lake",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Nadamos en el lago Llanquihue.",
+    "example_en": "We swam in Lake Llanquihue."
+   },
+   {
+    "es": "el río",
+    "en": "river",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El río pasa por el centro de la ciudad.",
+    "example_en": "The river runs through the city centre."
+   },
+   {
+    "es": "la costa",
+    "en": "coast",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Viajamos por la costa hasta Valparaíso.",
+    "example_en": "We travelled along the coast to Valparaíso."
+   },
+   {
+    "es": "la playa",
+    "en": "beach",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "En verano la playa se llena de gente.",
+    "example_en": "In summer the beach fills up with people."
+   },
+   {
+    "es": "el desierto",
+    "en": "desert",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El desierto de Atacama es el más seco del mundo.",
+    "example_en": "The Atacama desert is the driest in the world."
+   },
+   {
+    "es": "el bosque",
+    "en": "forest",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Caminamos por el bosque nativo.",
+    "example_en": "We walked through the native forest."
+   },
+   {
+    "es": "el valle",
+    "en": "valley",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El valle está lleno de viñas.",
+    "example_en": "The valley is full of vineyards."
+   },
+   {
+    "es": "la isla",
+    "en": "island",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Chiloé es una isla con mucha lluvia.",
+    "example_en": "Chiloé is a very rainy island."
+   },
+   {
+    "es": "el glaciar",
+    "en": "glacier",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "En la Patagonia vimos un glaciar enorme.",
+    "example_en": "In Patagonia we saw a huge glacier."
+   },
+   {
+    "es": "la cascada",
+    "en": "waterfall",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "La cascada tiene más de veinte metros.",
+    "example_en": "The waterfall is over twenty metres high."
+   },
+   {
+    "es": "el mirador",
+    "en": "viewpoint",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Desde el mirador se ve toda la bahía.",
+    "example_en": "From the viewpoint you can see the whole bay."
+   },
+   {
+    "es": "la cumbre",
+    "en": "summit, peak",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Llegamos a la cumbre al mediodía.",
+    "example_en": "We reached the summit at midday."
+   },
+   {
+    "es": "la orilla",
+    "en": "shore, bank",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Nos sentamos en la orilla del río.",
+    "example_en": "We sat on the riverbank."
+   },
+   {
+    "es": "el atardecer",
+    "en": "sunset",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El atardecer en la costa es espectacular.",
+    "example_en": "The sunset on the coast is spectacular."
+   },
+   {
+    "es": "la niebla",
+    "en": "fog",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "En la mañana hay mucha niebla en el río.",
+    "example_en": "In the morning there's thick fog on the river."
+   },
+   {
+    "es": "el estero",
+    "en": "stream, creek (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Cruzamos el estero saltando piedras.",
+    "example_en": "We crossed the stream jumping from stone to stone."
+   },
+   {
+    "es": "subir",
+    "en": "to go up, to climb",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Subimos el volcán en seis horas.",
+    "example_en": "We climbed the volcano in six hours."
+   },
+   {
+    "es": "acampar",
+    "en": "to camp",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Acampamos al lado de una laguna.",
+    "example_en": "We camped next to a lagoon."
+   },
+   {
+    "es": "rodear",
+    "en": "to surround",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Los cerros rodean la ciudad.",
+    "example_en": "The hills surround the city."
+   },
+   {
+    "es": "nevado",
+    "en": "snow-capped",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Los cerros están nevados en julio.",
+    "example_en": "The hills are snow-capped in July."
+   },
+   {
+    "es": "frondoso",
+    "en": "lush, leafy",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "El bosque es tan frondoso que no pasa la luz.",
+    "example_en": "The forest is so lush that no light gets through."
+   },
+   {
+    "es": "seco",
+    "en": "dry",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "El norte es seco y el sur es lluvioso.",
+    "example_en": "The north is dry and the south is rainy."
+   },
+   {
+    "es": "lluvioso",
+    "en": "rainy",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Valdivia es una de las ciudades más lluviosas de Chile.",
+    "example_en": "Valdivia is one of the rainiest cities in Chile."
+   },
+   {
+    "es": "quitar el aliento",
+    "en": "to take one's breath away",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "La vista desde la cumbre te quita el aliento.",
+    "example_en": "The view from the summit takes your breath away."
+   },
+   {
+    "es": "a lo lejos",
+    "en": "in the distance",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "A lo lejos se veía el volcán.",
+    "example_en": "In the distance you could see the volcano."
+   },
+   {
+    "es": "hacer trekking",
+    "en": "to go hiking",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "En febrero vamos a hacer trekking a Torres del Paine.",
+    "example_en": "In February we're going hiking in Torres del Paine."
+   }
+  ],
+  "order_index": 80
+ },
+ {
+  "key": "work",
+  "name": "Work & study",
+  "words": [
+   {
+    "es": "la pega",
+    "en": "job, work (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Encontré pega en un café del centro.",
+    "example_en": "I found a job at a café downtown."
+   },
+   {
+    "es": "el trabajo",
+    "en": "work; assignment",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Tengo que entregar el trabajo el lunes.",
+    "example_en": "I have to hand in the assignment on Monday."
+   },
+   {
+    "es": "el jefe / la jefa",
+    "en": "boss",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Mi jefa es exigente pero justa.",
+    "example_en": "My boss is demanding but fair."
+   },
+   {
+    "es": "la reunión",
+    "en": "meeting",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Tengo una reunión a las diez.",
+    "example_en": "I have a meeting at ten."
+   },
+   {
+    "es": "el sueldo",
+    "en": "salary, wages",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Me pagan el sueldo a fin de mes.",
+    "example_en": "They pay my salary at the end of the month."
+   },
+   {
+    "es": "el horario de oficina",
+    "en": "office hours",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El horario de oficina es de nueve a seis.",
+    "example_en": "Office hours are nine to six."
+   },
+   {
+    "es": "el plazo",
+    "en": "deadline",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "El plazo para postular vence el viernes.",
+    "example_en": "The deadline to apply is Friday."
+   },
+   {
+    "es": "la prueba",
+    "en": "test, exam (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Mañana tengo prueba de historia.",
+    "example_en": "Tomorrow I have a history test."
+   },
+   {
+    "es": "el ramo",
+    "en": "course, subject (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Este semestre tomé cinco ramos.",
+    "example_en": "This semester I'm taking five courses."
+   },
+   {
+    "es": "los apuntes",
+    "en": "notes",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "¿Me prestas tus apuntes de la clase?",
+    "example_en": "Can you lend me your class notes?"
+   },
+   {
+    "es": "la nota",
+    "en": "grade, mark",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Saqué buena nota en el ensayo.",
+    "example_en": "I got a good grade on the essay."
+   },
+   {
+    "es": "el currículum",
+    "en": "CV, résumé",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Actualicé mi currículum en español.",
+    "example_en": "I updated my CV in Spanish."
+   },
+   {
+    "es": "trabajar",
+    "en": "to work",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Trabajo medio tiempo en una librería.",
+    "example_en": "I work part-time in a bookshop."
+   },
+   {
+    "es": "estudiar",
+    "en": "to study",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Estudio en la biblioteca hasta tarde.",
+    "example_en": "I study in the library until late."
+   },
+   {
+    "es": "entregar",
+    "en": "to hand in",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Entrego el ensayo el lunes a primera hora.",
+    "example_en": "I hand in the essay first thing on Monday."
+   },
+   {
+    "es": "postular",
+    "en": "to apply (for a job, a grant)",
+    "word_type": "verb",
+    "is_chilenismo": true,
+    "example_es": "Postulé a una beca para el próximo año.",
+    "example_en": "I applied for a scholarship for next year."
+   },
+   {
+    "es": "aprobar",
+    "en": "to pass (an exam)",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Aprobé el examen de gramática.",
+    "example_en": "I passed the grammar exam."
+   },
+   {
+    "es": "repasar",
+    "en": "to review, to go over",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Repaso el vocabulario antes de dormir.",
+    "example_en": "I go over vocabulary before bed."
+   },
+   {
+    "es": "cumplir",
+    "en": "to meet, to fulfil",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Siempre cumplo con los plazos.",
+    "example_en": "I always meet deadlines."
+   },
+   {
+    "es": "renunciar",
+    "en": "to quit, to resign",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Renunció a su pega para viajar.",
+    "example_en": "She quit her job to travel."
+   },
+   {
+    "es": "exigente",
+    "en": "demanding",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "El profesor es muy exigente con la ortografía.",
+    "example_en": "The teacher is very demanding about spelling."
+   },
+   {
+    "es": "cansador",
+    "en": "tiring (Chile)",
+    "word_type": "adjective",
+    "is_chilenismo": true,
+    "example_es": "Fue un día de trabajo súper cansador.",
+    "example_en": "It was a really tiring day at work."
+   },
+   {
+    "es": "puntual",
+    "en": "punctual",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Trato de ser puntual en las reuniones.",
+    "example_en": "I try to be punctual for meetings."
+   },
+   {
+    "es": "medio tiempo",
+    "en": "part-time",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Busco una pega de medio tiempo.",
+    "example_en": "I'm looking for a part-time job."
+   },
+   {
+    "es": "tener mucha pega",
+    "en": "to have a lot of work (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Esta semana tengo mucha pega.",
+    "example_en": "I've got a lot of work this week."
+   },
+   {
+    "es": "hacer la práctica",
+    "en": "to do an internship",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Voy a hacer la práctica en una empresa de turismo.",
+    "example_en": "I'm going to do my internship at a tourism company."
+   },
+   {
+    "es": "sacarse un rojo",
+    "en": "to fail (get a red grade, Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Me saqué un rojo en la prueba de química.",
+    "example_en": "I failed the chemistry test."
+   },
+   {
+    "es": "ponerse al día",
+    "en": "to catch up",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Tengo que ponerme al día con las lecturas.",
+    "example_en": "I need to catch up on the readings."
+   },
+   {
+    "es": "estar a cargo de",
+    "en": "to be in charge of",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Estoy a cargo del proyecto final.",
+    "example_en": "I'm in charge of the final project."
+   },
+   {
+    "es": "pedir permiso",
+    "en": "to ask for time off; to ask permission",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Pedí permiso para salir temprano el viernes.",
+    "example_en": "I asked to leave early on Friday."
+   }
+  ],
+  "order_index": 90
+ },
+ {
+  "key": "other-more",
+  "name": "Other · next step",
+  "words": [
+   {
+    "es": "faltar",
+    "en": "to be missing, to lack",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me falta practicar más el subjuntivo.",
+    "example_en": "I need to practise the subjunctive more."
+   },
+   {
+    "es": "lograr",
+    "en": "to achieve, to manage",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Logré entender todo el chiste esta vez.",
+    "example_en": "I managed to understand the whole joke this time."
+   },
+   {
+    "es": "aprovechar",
+    "en": "to make the most of",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Aprovecho cada conversación para practicar.",
+    "example_en": "I make the most of every conversation to practise."
+   },
+   {
+    "es": "darse cuenta",
+    "en": "to realise",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me di cuenta de que había perdido las llaves.",
+    "example_en": "I realised I had lost my keys."
+   },
+   {
+    "es": "importar",
+    "en": "to matter",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "No importa, lo hacemos mañana.",
+    "example_en": "It doesn't matter, we'll do it tomorrow."
+   },
+   {
+    "es": "soler",
+    "en": "to usually (do)",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Suelo tomar once a las siete.",
+    "example_en": "I usually have once at seven."
+   },
+   {
+    "es": "de repente",
+    "en": "suddenly; sometimes (Chile)",
+    "word_type": "adverb",
+    "is_chilenismo": true,
+    "example_es": "De repente voy al gimnasio, pero no siempre.",
+    "example_en": "I go to the gym now and then, but not always."
+   },
+   {
+    "es": "a propósito",
+    "en": "by the way; on purpose",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "A propósito, ¿viste el partido?",
+    "example_en": "By the way, did you see the match?"
+   },
+   {
+    "es": "por si acaso",
+    "en": "just in case",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Lleva paraguas por si acaso.",
+    "example_en": "Take an umbrella just in case."
+   },
+   {
+    "es": "de vez en cuando",
+    "en": "from time to time",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "De vez en cuando cocino comida alemana.",
+    "example_en": "From time to time I cook German food."
+   },
+   {
+    "es": "valer la pena",
+    "en": "to be worth it",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "El viaje al sur vale la pena.",
+    "example_en": "The trip south is worth it."
+   },
+   {
+    "es": "dar igual",
+    "en": "to not matter, to be all the same",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Me da igual dónde comamos.",
+    "example_en": "I don't mind where we eat."
+   },
+   {
+    "es": "no tener nada que ver",
+    "en": "that's got nothing to do with it",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Eso no tiene nada que ver con lo que dije.",
+    "example_en": "That's got nothing to do with what I said."
+   }
+  ],
+  "order_index": 100
+ },
+ {
+  "key": "chilean",
+  "name": "Chilean",
+  "words": [
+   {
+    "es": "al tiro",
+    "en": "right away (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Voy al tiro, espérame.",
+    "example_en": "I'm coming right away, wait for me."
+   },
+   {
+    "es": "harto",
+    "en": "a lot, lots of (Chile)",
+    "word_type": "adverb",
+    "is_chilenismo": true,
+    "example_es": "Hay harta gente en la feria hoy.",
+    "example_en": "There are lots of people at the market today."
+   },
+   {
+    "es": "fome",
+    "en": "boring (Chile)",
+    "word_type": "adjective",
+    "is_chilenismo": true,
+    "example_es": "La película estuvo súper fome.",
+    "example_en": "The film was really boring."
+   },
+   {
+    "es": "bacán",
+    "en": "great, awesome (Chile)",
+    "word_type": "adjective",
+    "is_chilenismo": true,
+    "example_es": "El concierto estuvo bacán.",
+    "example_en": "The concert was awesome."
+   },
+   {
+    "es": "cuático",
+    "en": "crazy, intense (Chile)",
+    "word_type": "adjective",
+    "is_chilenismo": true,
+    "example_es": "Fue cuático lo que pasó en el partido.",
+    "example_en": "What happened in the match was crazy."
+   },
+   {
+    "es": "piola",
+    "en": "chill, low-key (Chile)",
+    "word_type": "adjective",
+    "is_chilenismo": true,
+    "example_es": "Fue un carrete piola, sin mucha gente.",
+    "example_en": "It was a chill party, not many people."
+   },
+   {
+    "es": "la once",
+    "en": "afternoon tea / evening meal (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Tomamos once a las siete con pan y palta.",
+    "example_en": "We have once at seven with bread and avocado."
+   },
+   {
+    "es": "el carrete",
+    "en": "party, night out (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "El carrete terminó a las cinco de la mañana.",
+    "example_en": "The party ended at five in the morning."
+   },
+   {
+    "es": "la plata",
+    "en": "money (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "No tengo plata para el viaje.",
+    "example_en": "I don't have money for the trip."
+   },
+   {
+    "es": "la luca",
+    "en": "a thousand pesos (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "El completo cuesta tres lucas.",
+    "example_en": "The hot dog costs three thousand pesos."
+   },
+   {
+    "es": "el completo",
+    "en": "Chilean hot dog",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Me comí un completo italiano en el centro.",
+    "example_en": "I had an Italian-style hot dog downtown."
+   },
+   {
+    "es": "la sopaipilla",
+    "en": "fried pumpkin pastry (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Cuando llueve, comemos sopaipillas pasadas.",
+    "example_en": "When it rains, we eat sopaipillas in syrup."
+   },
+   {
+    "es": "el copete",
+    "en": "alcoholic drink (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "¿Quién trae el copete para el carrete?",
+    "example_en": "Who's bringing the drinks to the party?"
+   },
+   {
+    "es": "la fonda",
+    "en": "national-holiday fair (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Para el 18 vamos a las fondas del parque.",
+    "example_en": "For the 18th we go to the fairs in the park."
+   },
+   {
+    "es": "el weón",
+    "en": "dude, mate (Chile, vulgar)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Oye, weón, ¿vamos o no?",
+    "example_en": "Hey dude, are we going or not?"
+   },
+   {
+    "es": "cachar",
+    "en": "to get it, to understand (Chile)",
+    "word_type": "verb",
+    "is_chilenismo": true,
+    "example_es": "¿Cachai lo que te estoy diciendo?",
+    "example_en": "Do you get what I'm telling you?"
+   },
+   {
+    "es": "carretear",
+    "en": "to party (Chile)",
+    "word_type": "verb",
+    "is_chilenismo": true,
+    "example_es": "Este fin de semana vamos a carretear.",
+    "example_en": "We're going partying this weekend."
+   },
+   {
+    "es": "pololear",
+    "en": "to go out with, to date (Chile)",
+    "word_type": "verb",
+    "is_chilenismo": true,
+    "example_es": "Mi hermana pololea con un chico de la U.",
+    "example_en": "My sister is dating a guy from uni."
+   },
+   {
+    "es": "copuchar",
+    "en": "to gossip (Chile)",
+    "word_type": "verb",
+    "is_chilenismo": true,
+    "example_es": "Las vecinas copuchan en la puerta de la casa.",
+    "example_en": "The neighbours gossip at the front door."
+   },
+   {
+    "es": "pillar",
+    "en": "to catch (Chile)",
+    "word_type": "verb",
+    "is_chilenismo": true,
+    "example_es": "Me pilló la lluvia sin paraguas otra vez.",
+    "example_en": "The rain caught me without an umbrella again."
+   },
+   {
+    "es": "tincar",
+    "en": "to have a hunch, to fancy (Chile)",
+    "word_type": "verb",
+    "is_chilenismo": true,
+    "example_es": "Me tinca ir a la feria mañana temprano.",
+    "example_en": "I feel like going to the market early tomorrow."
+   },
+   {
+    "es": "apurarse",
+    "en": "to hurry up",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Apúrate, el bus llega en dos minutos.",
+    "example_en": "Hurry up, the bus is coming in two minutes."
+   },
+   {
+    "es": "¿cachai?",
+    "en": "you know?, get it? (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Fue raro, ¿cachai?, nadie dijo nada.",
+    "example_en": "It was weird, you know, nobody said anything."
+   },
+   {
+    "es": "¿qué onda?",
+    "en": "what's up? (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "¿Qué onda? ¿Vienes a la once?",
+    "example_en": "What's up? Are you coming for once?"
+   },
+   {
+    "es": "po",
+    "en": "well, so (Chilean filler)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Sí po, vamos al tiro.",
+    "example_en": "Yeah, sure, let's go right away."
+   },
+   {
+    "es": "la raja",
+    "en": "great, the best (Chile, informal)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "El viaje al sur estuvo la raja.",
+    "example_en": "The trip south was amazing."
+   },
+   {
+    "es": "más o menos no más",
+    "en": "so-so (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "¿Cómo estuvo la prueba? Más o menos no más.",
+    "example_en": "How was the test? Just so-so."
+   },
+   {
+    "es": "andar con la caña",
+    "en": "to be hungover (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Después del carrete ando con la caña.",
+    "example_en": "After the party I'm hungover."
+   },
+   {
+    "es": "estar pato",
+    "en": "to be broke (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Estoy pato hasta fin de mes.",
+    "example_en": "I'm broke until the end of the month."
+   },
+   {
+    "es": "¡qué lata!",
+    "en": "what a drag! (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "¡Qué lata tener clases el sábado!",
+    "example_en": "What a drag having classes on Saturday!"
+   }
+  ],
+  "order_index": 110
+ },
+ {
+  "key": "idioms",
+  "name": "Idioms",
+  "words": [
+   {
+    "es": "estar arriba de la pelota",
+    "en": "to be drunk (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Después de tres piscolas quedó arriba de la pelota.",
+    "example_en": "After three piscolas he was drunk."
+   },
+   {
+    "es": "echar la talla",
+    "en": "to joke around (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Mi tío siempre está echando la talla.",
+    "example_en": "My uncle is always joking around."
+   },
+   {
+    "es": "hacer la cimarra",
+    "en": "to skip class (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Hicimos la cimarra para ir a la playa.",
+    "example_en": "We skipped class to go to the beach."
+   },
+   {
+    "es": "estar en otra",
+    "en": "to be distracted, in another world",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Perdón, estaba en otra, ¿qué dijiste?",
+    "example_en": "Sorry, I was miles away, what did you say?"
+   },
+   {
+    "es": "quedar la escoba",
+    "en": "for all hell to break loose (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Cuando se cortó la luz, quedó la escoba.",
+    "example_en": "When the power went out, all hell broke loose."
+   },
+   {
+    "es": "ponerse las pilas",
+    "en": "to get one's act together",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Tengo que ponerme las pilas con el español.",
+    "example_en": "I need to get my act together with Spanish."
+   },
+   {
+    "es": "costar un ojo de la cara",
+    "en": "to cost an arm and a leg",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "El arriendo en Santiago cuesta un ojo de la cara.",
+    "example_en": "Rent in Santiago costs an arm and a leg."
+   },
+   {
+    "es": "no tener pelos en la lengua",
+    "en": "to speak one's mind",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Mi abuela no tiene pelos en la lengua.",
+    "example_en": "My grandmother says exactly what she thinks."
+   },
+   {
+    "es": "sacar la vuelta",
+    "en": "to slack off (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Deja de sacar la vuelta y ayúdame.",
+    "example_en": "Stop slacking off and help me."
+   },
+   {
+    "es": "pasarlo chancho",
+    "en": "to have a great time (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Lo pasamos chancho en el paseo.",
+    "example_en": "We had a great time on the trip."
+   },
+   {
+    "es": "dar jugo",
+    "en": "to act silly, to be annoying (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Los cabros están dando jugo en el bus.",
+    "example_en": "The kids are acting up on the bus."
+   },
+   {
+    "es": "tirar la toalla",
+    "en": "to throw in the towel",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "No voy a tirar la toalla con el subjuntivo.",
+    "example_en": "I'm not going to give up on the subjunctive."
+   },
+   {
+    "es": "meter la pata",
+    "en": "to put one's foot in it",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Metí la pata cuando le pregunté por su ex.",
+    "example_en": "I put my foot in it when I asked about her ex."
+   },
+   {
+    "es": "estar en las nubes",
+    "en": "to have one's head in the clouds",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Hoy estoy en las nubes, no me concentro.",
+    "example_en": "I've got my head in the clouds today, I can't focus."
+   },
+   {
+    "es": "ser pan comido",
+    "en": "to be a piece of cake",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "El examen fue pan comido.",
+    "example_en": "The exam was a piece of cake."
+   },
+   {
+    "es": "quedar plop",
+    "en": "to be left speechless (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Cuando me lo contó, quedé plop.",
+    "example_en": "When she told me, I was speechless."
+   },
+   {
+    "es": "mala cueva",
+    "en": "bad luck (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "¡Qué mala cueva, perdí la micro otra vez!",
+    "example_en": "What bad luck, I missed the bus again!"
+   },
+   {
+    "es": "al lote",
+    "en": "carelessly, any old how (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Hizo la tarea al lote.",
+    "example_en": "He did his homework any old how."
+   },
+   {
+    "es": "pasar piola",
+    "en": "to go unnoticed (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Llegué tarde pero pasé piola.",
+    "example_en": "I arrived late but nobody noticed."
+   },
+   {
+    "es": "hacerse el leso",
+    "en": "to play dumb (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "No te hagai el leso, sé que fuiste tú.",
+    "example_en": "Don't play dumb, I know it was you."
+   },
+   {
+    "es": "estar como tuna",
+    "en": "to be in great shape (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Después de dormir bien, estoy como tuna.",
+    "example_en": "After a good night's sleep, I feel great."
+   },
+   {
+    "es": "a la chilena",
+    "en": "Chilean-style; bicycle kick",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Llegamos a la chilena: media hora tarde.",
+    "example_en": "We arrived Chilean-style: half an hour late."
+   },
+   {
+    "es": "cortar el queque",
+    "en": "to call the shots (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "En esta casa mi abuela corta el queque.",
+    "example_en": "In this house my grandmother calls the shots."
+   },
+   {
+    "es": "del año del loly",
+    "en": "ancient, very old (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Ese celular es del año del loly.",
+    "example_en": "That phone is ancient."
+   },
+   {
+    "es": "no estar ni ahí",
+    "en": "to not care at all (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "No estoy ni ahí con el fútbol.",
+    "example_en": "I couldn't care less about football."
+   },
+   {
+    "es": "ojo",
+    "en": "watch out, be careful",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Ojo con la vereda, está resbalosa.",
+    "example_en": "Watch out for the pavement, it's slippery."
+   },
+   {
+    "es": "más vale tarde que nunca",
+    "en": "better late than never",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Llegaste a las once, pero más vale tarde que nunca.",
+    "example_en": "You arrived at eleven, but better late than never."
+   },
+   {
+    "es": "de una",
+    "en": "straight away, without hesitation",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "¿Vamos a la playa? ¡De una!",
+    "example_en": "Shall we go to the beach? Absolutely!"
+   },
+   {
+    "es": "me da lata",
+    "en": "I can't be bothered (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Me da lata salir con este frío.",
+    "example_en": "I can't be bothered to go out in this cold."
+   },
+   {
+    "es": "echarle ganas",
+    "en": "to give it your all",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Échale ganas, ya te queda poco.",
+    "example_en": "Give it your all, you're nearly there."
+   }
+  ],
+  "order_index": 120
+ },
+ {
+  "key": "health",
+  "name": "Health & body",
+  "words": [
+   {
+    "es": "el resfrío",
+    "en": "cold (illness, Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Tengo un resfrío y me duele la garganta.",
+    "example_en": "I have a cold and a sore throat."
+   },
+   {
+    "es": "la fiebre",
+    "en": "fever",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Anoche tuve fiebre alta.",
+    "example_en": "Last night I had a high fever."
+   },
+   {
+    "es": "la tos",
+    "en": "cough",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Esta tos no me deja dormir.",
+    "example_en": "This cough won't let me sleep."
+   },
+   {
+    "es": "la garganta",
+    "en": "throat",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Me duele la garganta cuando trago.",
+    "example_en": "My throat hurts when I swallow."
+   },
+   {
+    "es": "la guata",
+    "en": "belly, tummy (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Me duele la guata, comí demasiado.",
+    "example_en": "My tummy hurts, I ate too much."
+   },
+   {
+    "es": "la espalda",
+    "en": "back",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Me duele la espalda de tanto estar sentado.",
+    "example_en": "My back hurts from sitting so much."
+   },
+   {
+    "es": "la rodilla",
+    "en": "knee",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Me golpeé la rodilla jugando fútbol.",
+    "example_en": "I hit my knee playing football."
+   },
+   {
+    "es": "el tobillo",
+    "en": "ankle",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Me torcí el tobillo en la escalera.",
+    "example_en": "I twisted my ankle on the stairs."
+   },
+   {
+    "es": "el remedio",
+    "en": "medicine (Chile)",
+    "word_type": "noun",
+    "is_chilenismo": true,
+    "example_es": "Tómate el remedio después de comer.",
+    "example_en": "Take the medicine after eating."
+   },
+   {
+    "es": "la farmacia",
+    "en": "pharmacy",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Compré pastillas para la tos en la farmacia.",
+    "example_en": "I bought cough tablets at the pharmacy."
+   },
+   {
+    "es": "la consulta",
+    "en": "doctor's appointment, clinic",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Tengo hora en la consulta a las diez.",
+    "example_en": "I have a doctor's appointment at ten."
+   },
+   {
+    "es": "el dolor de cabeza",
+    "en": "headache",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Tengo dolor de cabeza desde la mañana.",
+    "example_en": "I've had a headache since the morning."
+   },
+   {
+    "es": "la alergia",
+    "en": "allergy",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Tengo alergia al polen en primavera.",
+    "example_en": "I'm allergic to pollen in spring."
+   },
+   {
+    "es": "el moretón",
+    "en": "bruise",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Me salió un moretón en el brazo.",
+    "example_en": "I got a bruise on my arm."
+   },
+   {
+    "es": "la herida",
+    "en": "wound, cut",
+    "word_type": "noun",
+    "is_chilenismo": false,
+    "example_es": "Lávate bien la herida antes de taparla.",
+    "example_en": "Clean the wound well before covering it."
+   },
+   {
+    "es": "doler",
+    "en": "to hurt, to ache",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me duele la cabeza después de estudiar tanto.",
+    "example_en": "My head hurts after studying so much."
+   },
+   {
+    "es": "enfermarse",
+    "en": "to get sick",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me enfermé por el cambio de clima.",
+    "example_en": "I got sick because of the change in weather."
+   },
+   {
+    "es": "recuperarse",
+    "en": "to recover",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me recuperé rápido del resfrío.",
+    "example_en": "I recovered quickly from the cold."
+   },
+   {
+    "es": "cuidarse",
+    "en": "to look after oneself",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Cuídate mucho, hace frío afuera.",
+    "example_en": "Take care, it's cold outside."
+   },
+   {
+    "es": "torcerse",
+    "en": "to twist, to sprain",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "Me torcí el tobillo bajando el cerro.",
+    "example_en": "I sprained my ankle coming down the hill."
+   },
+   {
+    "es": "estornudar",
+    "en": "to sneeze",
+    "word_type": "verb",
+    "is_chilenismo": false,
+    "example_es": "No paro de estornudar con tanto polen.",
+    "example_en": "I can't stop sneezing with all this pollen."
+   },
+   {
+    "es": "mareado",
+    "en": "dizzy",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Me siento mareado en el bus.",
+    "example_en": "I feel dizzy on the bus."
+   },
+   {
+    "es": "agotado",
+    "en": "exhausted",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Después del trekking quedé agotado.",
+    "example_en": "After the hike I was exhausted."
+   },
+   {
+    "es": "sano",
+    "en": "healthy",
+    "word_type": "adjective",
+    "is_chilenismo": false,
+    "example_es": "Trato de comer más sano.",
+    "example_en": "I try to eat more healthily."
+   },
+   {
+    "es": "pedir hora",
+    "en": "to make an appointment (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Tengo que pedir hora con el dentista.",
+    "example_en": "I need to make an appointment with the dentist."
+   },
+   {
+    "es": "estar con licencia",
+    "en": "to be on sick leave (Chile)",
+    "word_type": "expression",
+    "is_chilenismo": true,
+    "example_es": "Mi compañero está con licencia toda la semana.",
+    "example_en": "My colleague is on sick leave all week."
+   },
+   {
+    "es": "sentirse mal",
+    "en": "to feel unwell",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Me siento mal, creo que voy a quedarme en la casa.",
+    "example_en": "I feel unwell, I think I'll stay home."
+   },
+   {
+    "es": "tomarse la temperatura",
+    "en": "to take one's temperature",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Tómate la temperatura antes de ir a clases.",
+    "example_en": "Take your temperature before going to class."
+   },
+   {
+    "es": "estar resfriado",
+    "en": "to have a cold",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Estoy resfriado desde el lunes.",
+    "example_en": "I've had a cold since Monday."
+   },
+   {
+    "es": "¡que te mejores!",
+    "en": "get well soon!",
+    "word_type": "expression",
+    "is_chilenismo": false,
+    "example_es": "Supe que estás enfermo, ¡que te mejores!",
+    "example_en": "I heard you're ill, get well soon!"
+   }
+  ],
+  "order_index": 130
+ }
+]
