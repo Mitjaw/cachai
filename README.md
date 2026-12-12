@@ -1,6 +1,6 @@
-words I had already learned, and I almost never got feedback on what I was missing. Nobody wants to correct you every two sentences on how to say something more naturally, especially if they already understand you.
+I'm spending an exchange year in Valdivia, Chile. When I arrived, I struggled with Spanish, especially the very distinct Chilean Spanish. I started learning vocabulary with AI, which helped, but it took a lot of trial and error to figure out which words were worth learning, I often forgot words I had already learned, and I almost never got feedback on what I was missing. Nobody wants to correct you every two sentences on how to say something more naturally, especially if they already understand you.
 
-So for SourceHacks V1, I built the app I wish I'd had on day one.
+So for the SourceHacks V1 hackathon, I built the app I wish I'd had on day one.
 
 ## What it does
 
