@@ -1,0 +1,34 @@
+# Weekly dependency PRs. All versions are pinned exactly (api/requirements.txt
+# is a full lock, web/package-lock.json, image tags), so updates only arrive
+# through these reviewed PRs.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /api
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 10
+    groups:
+      python-minor:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 10
+    groups:
+      web-minor:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /tests
+    schedule: { interval: monthly }
+  - package-ecosystem: docker
+    directory: /api
+    schedule: { interval: weekly }
+  - package-ecosystem: docker
+    directory: /web
+    schedule: { interval: weekly }
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

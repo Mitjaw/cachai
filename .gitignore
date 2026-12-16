@@ -45,3 +45,8 @@ playwright-report/
 .DS_Store
 .vscode/
 .idea/
+
+# --- backups (settings hold paths/remote names; dumps never belong in git) ---
+scripts/backup.env
+*.dump
+*.dump.gpg
