@@ -1,70 +1,160 @@
 # CachAI: speak about a topic card, get vocabulary feedback, study the new words.
 #
-#   cp .env.example .env   # add your ANTHROPIC_API_KEY
+#   cp .env.example .env      # fill in, see comments there
 #   docker compose up -d --build
-#   open http://127.0.0.1:3088
 #
-# Ports are bound to 127.0.0.1 only. Docker-published ports bypass host
-# firewalls like UFW, so put a reverse proxy (Caddy, nginx) or a VPN such as
-# Tailscale in front if you want to reach it from your phone.
-#
-# The bundled Postgres (`db`) runs only when the `db` profile is active, which
-# .env.example does via COMPOSE_PROFILES=db. To use an existing Postgres
-# instead, drop that line and point DATABASE_URL at it.
+# Isolation (everything else on the host runs as root; this stack doesn't):
+#   * every container: non-root user, cap_drop ALL, no-new-privileges,
+#     read-only root fs (tmpfs where something must write), memory/CPU/pids
+#     limits, rotated logs, no docker.sock
+#   * ports bound to 127.0.0.1 only (Docker-published ports bypass ufw);
+#     Caddy on the host is the only public entry point
+#   * own network, own Postgres with least-privilege roles (db/init)
+
+x-hardening: &hardening
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  read_only: true
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+  networks: [cachai]
+
 networks:
-  app:
+  cachai:
     driver: bridge
 
 volumes:
   pgdata:
-  hf:
 
 services:
   db:
-    image: postgres:16-alpine
-    profiles: ["db"]
+    <<: *hardening
+    image: postgres:16.16-alpine3.24
+    # The alpine image's postgres user; no root entrypoint, no gosu.
+    user: "70:70"
     environment:
-      POSTGRES_USER: cachai
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cachai}
-      POSTGRES_DB: cachai
+      POSTGRES_USER: cachai_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+      CACHAI_OWNER_PASSWORD: ${CACHAI_OWNER_PASSWORD:?set CACHAI_OWNER_PASSWORD}
+      CACHAI_APP_PASSWORD: ${CACHAI_APP_PASSWORD:?set CACHAI_APP_PASSWORD}
+      UMAMI_DB_PASSWORD: ${UMAMI_DB_PASSWORD:?set UMAMI_DB_PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    tmpfs:
+      - /var/run/postgresql:size=1m,uid=70,gid=70,mode=0775
+      - /tmp:size=64m,uid=70,gid=70,mode=1777
+    shm_size: 128m
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cachai -d cachai"]
+      test: ["CMD-SHELL", "pg_isready -U cachai_admin -d postgres"]
       interval: 5s
-      retries: 10
-    networks:
-      - app
-    restart: unless-stopped
+      retries: 20
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+    # no ports: reachable only inside the cachai network
+
+  # One-shot: schema, grants, seed data. Holds the owner role; the API doesn't.
+  migrate:
+    <<: *hardening
+    build:
+      context: ./api
+      args: { WHISPER_MODEL: "${WHISPER_MODEL:-base}" }
+    image: cachai-api
+    command: ["python", "migrate.py"]
+    restart: "no"
+    environment:
+      MIGRATE_DATABASE_URL: postgresql://cachai_owner:${CACHAI_OWNER_PASSWORD}@db:5432/cachai
+      APP_DB_ROLE: cachai_app
+      LEGACY_OWNER_EMAIL: ${LEGACY_OWNER_EMAIL:-}
+    depends_on:
+      db: { condition: service_healthy }
+    mem_limit: 256m
 
   api:
-    build: ./api
-    env_file: .env
+    <<: *hardening
+    image: cachai-api
     environment:
-      TZ: America/Santiago
-      PYTHONUNBUFFERED: "1"
-      AUDIO_DIR: /data/audio
-      HF_HOME: /hf
-    volumes:
-      - ./data/audio:/data/audio
-      # faster-whisper models, downloaded on first use
-      - hf:/hf
+      # Only what the API needs; never the db superuser or owner passwords.
+      DATABASE_URL: postgresql://cachai_app:${CACHAI_APP_PASSWORD}@db:5432/cachai
+      APP_ENV: ${APP_ENV:-production}
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://cachai.wilmstech.com}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+      FEEDBACK_EFFORT: ${FEEDBACK_EFFORT:-medium}
+      AI_ENABLED: ${AI_ENABLED:-true}
+      GUEST_AI_DAILY: ${GUEST_AI_DAILY:-3}
+      GUEST_AI_DAILY_PER_IP: ${GUEST_AI_DAILY_PER_IP:-6}
+      USER_AI_DAILY: ${USER_AI_DAILY:-20}
+      DAILY_BUDGET_USD: ${DAILY_BUDGET_USD:-5}
+      DAILY_AUDIO_SECONDS: ${DAILY_AUDIO_SECONDS:-14400}
+      PRICE_INPUT_PER_MTOK: ${PRICE_INPUT_PER_MTOK:-2}
+      PRICE_OUTPUT_PER_MTOK: ${PRICE_OUTPUT_PER_MTOK:-10}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      ALERT_TELEGRAM_CHAT_ID: ${ALERT_TELEGRAM_CHAT_ID:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
+      WHISPER_BEAM: ${WHISPER_BEAM:-1}
+      WHISPER_THREADS: ${WHISPER_THREADS:-3}
+      TZ_NAME: ${TZ_NAME:-America/Santiago}
+      TZ: UTC
+      AUDIO_TMP_DIR: /tmp/audio
+      HOME: /tmp
+    tmpfs:
+      # Temp audio lives here only until it's transcribed; never on disk.
+      - /tmp:size=96m,uid=10001,gid=10001,mode=0700,noexec,nosuid,nodev
     ports:
       - "127.0.0.1:8088:8000"
-    networks:
-      - app
+    depends_on:
+      migrate: { condition: service_completed_successfully }
     mem_limit: 2g
-    restart: unless-stopped
+    cpus: 3.0
+    pids_limit: 256
 
   web:
+    <<: *hardening
     build: ./web
-    environment:
-      TZ: America/Santiago
+    image: cachai-web
+    tmpfs:
+      - /tmp:size=16m,uid=101,gid=101,mode=0700
     ports:
-      - "127.0.0.1:3088:3000"
+      - "127.0.0.1:3088:8080"
+    mem_limit: 64m
+    cpus: 0.5
+    pids_limit: 64
+
+  # Self-hosted, cookieless analytics. Dashboard: Tailscale-only site in Caddy;
+  # the public site only proxies /u/script.js and /u/api/send to it.
+  umami:
+    <<: *hardening
+    image: ghcr.io/umami-software/umami:3.5.1
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD}@db:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET:?set UMAMI_APP_SECRET}
+      DISABLE_TELEMETRY: "1"
+      DISABLE_UPDATES: "1"
+      DISABLE_BOT_CHECK: "0"
+      HOSTNAME: 0.0.0.0
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /app/.next/cache:size=64m,uid=1001,gid=1001
+    ports:
+      - "127.0.0.1:3089:3000"
     depends_on:
-      - api
-    networks:
-      - app
+      db: { condition: service_healthy }
     mem_limit: 512m
-    restart: unless-stopped
+    cpus: 1.0
+    pids_limit: 128
