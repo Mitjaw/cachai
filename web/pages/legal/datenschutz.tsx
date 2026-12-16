@@ -71,8 +71,9 @@ export default function Datenschutz() {
       <p>Wir nutzen Umami, selbst betrieben auf unserem Server (keine Weitergabe an Dritte). Umami setzt keine Cookies und
         speichert nichts auf Ihrem Gerät. Erfasst werden aufgerufene Seite, Referrer-Domain, Browser, Betriebssystem,
         Gerätetyp, Bildschirmgröße, Sprache und Land (aus der IP-Adresse abgeleitet; die IP-Adresse selbst wird nicht
-        gespeichert). Besuche werden über einen täglich wechselnden, gesalzenen Hash gezählt; ein Wiedererkennen über Tage
-        hinweg ist nicht möglich. Wenn Ihr Browser „Do Not Track“ oder „Global Privacy Control“ sendet, wird Umami nicht
+        gespeichert). Besuche werden über einen gesalzenen Hash gezählt, dessen Salz monatlich wechselt; ein Wiedererkennen
+        ist daher höchstens innerhalb eines Kalendermonats möglich. [Prüfen: Angabe gegen die eingesetzte Umami-Version
+        verifizieren.] Wenn Ihr Browser „Do Not Track“ oder „Global Privacy Control“ sendet, wird Umami nicht
         geladen. [Prüfen: Speicherdauer der Umami-Daten festlegen, z. B. 13 Monate.]</p>
 
       <h2>8. Speicherdauer</h2>
