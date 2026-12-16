@@ -1,0 +1,27 @@
+# Test overlay: docker compose -f docker-compose.yml -f tests/compose.test.yml up -d
+# Adds an SMTP sink and loosens the per-IP limits that would otherwise stop one
+# test machine from running every scenario. Remove with a plain `up -d` afterwards.
+services:
+  smtp-sink:
+    image: cachai-api
+    command: ["python", "/tests/smtp_sink.py"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    user: "0:0"
+    volumes:
+      - ./tests/smtp_sink.py:/tests/smtp_sink.py:ro
+      - ${TEST_OUT:-/tmp}:/out
+    networks: [cachai]
+  api:
+    environment:
+      SMTP_HOST: smtp-sink
+      SMTP_PORT: "2525"
+      SMTP_FROM: "CachAI Test <test@cachai.invalid>"
+      SMTP_SECURITY: none
+      GITHUB_CLIENT_ID: test-client-id
+      GITHUB_CLIENT_SECRET: test-client-secret
+      RATE_MAGIC_PER_HOUR_IP: "30"
+      RATE_VERIFY_PER_HOUR_IP: "60"
+      GUEST_AI_DAILY_PER_IP: "8"
+      RATE_GUEST_PER_HOUR_IP: "60"
