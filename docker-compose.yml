@@ -31,7 +31,7 @@ volumes:
 services:
   db:
     <<: *hardening
-    image: postgres:16.16-alpine3.24
+    image: postgres:16.16-alpine3.24@sha256:39c81b2e7ff2cfdfbe6397eb75bffe03963fe596e17cfe73c0836fc6a8a79ca3
     # The alpine image's postgres user; no root entrypoint, no gosu.
     user: "70:70"
     environment:
@@ -140,7 +140,7 @@ services:
   # the public site only proxies /u/script.js and /u/api/send to it.
   umami:
     <<: *hardening
-    image: ghcr.io/umami-software/umami:3.5.1
+    image: ghcr.io/umami-software/umami:3.5.1@sha256:3a7d6bc4a873db874c0674fd38cddb2507d416dc7beccacd19e2d196d02222a0
     environment:
       DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD}@db:5432/umami
       APP_SECRET: ${UMAMI_APP_SECRET:?set UMAMI_APP_SECRET}

@@ -1,6 +1,6 @@
 # CachAI API. Runs as an unprivileged user on a read-only root filesystem
 # (see docker-compose.yml); the only writable place is a tmpfs at /tmp.
-FROM python:3.12.16-slim-bookworm
+FROM python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 
 ARG WHISPER_MODEL=base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
@@ -14,7 +14,8 @@ RUN apt-get update \
 
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --require-hashes --no-deps -r requirements.txt \
+ && pip check
 
 # Bake the whisper model into the image: no runtime downloads, no writable
 # model cache, no host mount.
