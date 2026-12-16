@@ -1,10 +1,11 @@
+import { Email } from "@/components/Contact";
 import Legal from "@/components/Legal";
 
 export default function Terms() {
   return (
     <Legal title="Nutzungsbedingungen / Terms">
       <h2>1. Angebot</h2>
-      <p>CachAI ist ein kostenloses Übungswerkzeug für chilenisches Spanisch, betrieben von [NAME] (siehe Impressum).
+      <p>CachAI ist ein kostenloses Übungswerkzeug für chilenisches Spanisch, betrieben von der im Impressum genannten Person.
         Es gibt keinen Anspruch auf Verfügbarkeit; Funktionen und Kontingente können sich ändern.</p>
       <h2>2. Mindestalter</h2>
       <p>Die Nutzung ist ab 16 Jahren erlaubt (Art. 8 DSGVO). Wer jünger ist, darf CachAI nicht nutzen.</p>
@@ -22,10 +23,10 @@ export default function Terms() {
       <h2>6. Haftung</h2>
       <p>[Haftungsbeschränkung – juristisch prüfen.]</p>
       <h2>7. Kontakt und Missbrauch</h2>
-      <p>[KONTAKT-E-MAIL] · Missbrauch: [ABUSE-E-MAIL]</p>
+      <p>Kontakt und Hinweise auf Missbrauch: <Email /></p>
       <hr />
       <p lang="en"><b>English summary:</b> free practice tool, 16+ only, AI feedback can be wrong, daily AI quotas,
-        no automated or abusive use, export or delete your data any time in Account. Contact: [CONTACT-EMAIL].</p>
+        no automated or abusive use, export or delete your data any time in Account. Contact: see Impressum.</p>
     </Legal>
   );
 }

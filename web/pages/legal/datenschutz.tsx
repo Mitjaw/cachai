@@ -1,10 +1,11 @@
+import { Address, Email } from "@/components/Contact";
 import Legal, { StorageTable } from "@/components/Legal";
 
 export default function Datenschutz() {
   return (
     <Legal title="Datenschutzerklärung">
       <h2>1. Verantwortlicher</h2>
-      <p>[NAME], [ANSCHRIFT], E-Mail: [DATENSCHUTZ-E-MAIL]. Ein Datenschutzbeauftragter ist [nicht benannt / NAME].</p>
+      <p><Address inline />, E-Mail: <Email />. Ein Datenschutzbeauftragter ist nicht benannt (gesetzlich nicht erforderlich).</p>
 
       <h2>2. Was wir verarbeiten – kurz</h2>
       <ul>
@@ -42,8 +43,12 @@ export default function Datenschutz() {
             <td>USA. [Prüfen: Rechtsgrundlage der Übermittlung, z. B. Angemessenheitsbeschluss EU-US Data Privacy Framework,
             falls zertifiziert, sonst Standardvertragsklauseln gemäß Anthropic-DPA.] Aufbewahrung beim Anbieter: [laut
             Anthropic-Bedingungen eintragen].</td></tr>
-          <tr><td>[SMTP-ANBIETER, Sitz]</td><td>E-Mail-Adresse, Anmelde-Link</td><td>Versand des Anmelde-Links</td>
-            <td>[Ort]; [AV-Vertrag/Übermittlungsgrundlage]</td></tr>
+          <tr><td>Google Ireland Limited, Dublin (Gmail, Versand der Anmelde-E-Mails)</td><td>E-Mail-Adresse, Anmelde-Link</td>
+            <td>Versand des Anmelde-Links</td>
+            <td>EU; Übermittlung in die USA möglich (Google LLC, EU-US Data Privacy Framework). [Prüfen]</td></tr>
+          <tr><td>GitHub, Inc., USA (verschlüsselte Datensicherung)</td><td>Datenbanksicherung, vor dem Upload mit AES-256
+            verschlüsselt; der Schlüssel liegt nur bei uns</td><td>Wiederherstellung nach Datenverlust</td>
+            <td>USA; GitHub kann die Inhalte nicht lesen. [Prüfen: Data Privacy Framework]</td></tr>
           <tr><td>GitHub, Inc., USA (nur wenn Sie „Mit GitHub fortfahren“ wählen)</td><td>Ihre GitHub-Anmeldung; wir erhalten
             GitHub-ID und bestätigte E-Mail-Adresse</td><td>Anmeldung</td>
             <td>USA. [Prüfen: Data Privacy Framework / eigene Verantwortlichkeit von GitHub]</td></tr>
@@ -80,10 +85,10 @@ export default function Datenschutz() {
       <ul>
         <li>Audio: sofort nach der Transkription gelöscht (auch bei Fehlern; Reste spätestens nach 15 Minuten).</li>
         <li>Konto- und Lerndaten: bis Sie Ihr Konto löschen.</li>
-        <li>Gastdaten: bis Sie sie löschen, spätestens [30] Tage nach dem letzten Besuch.</li>
+        <li>Gastdaten: bis Sie sie löschen, spätestens 30 Tage nach dem letzten Besuch.</li>
         <li>Anmelde-Sitzungen: max. 30 Tage, nach 7 Tagen Inaktivität ungültig. Anmelde-Links: 15 Minuten, einmalig.</li>
         <li>KI-Nutzungsprotokolle (ohne Inhalte): 30 Tage. IP-Hashes für Kontingente: max. 2 Tage.</li>
-        <li>Datensicherungen: [Aufbewahrungsdauer der Backups eintragen, z. B. 14 Tage].</li>
+        <li>Datensicherungen: 14 Tage (auf dem Server und verschlüsselt bei GitHub); gelöschte Daten verschwinden spätestens dann auch aus den Sicherungen.</li>
       </ul>
 
       <h2>9. Ihre Rechte</h2>
@@ -91,12 +96,12 @@ export default function Datenschutz() {
         Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21
         DSGVO). <b>Export und Löschung können Sie direkt in der App im Konto-Bereich auslösen</b> („Meine Daten
         herunterladen“ als JSON, „Konto löschen“ bzw. „Meine Daten löschen“). Sie können sich außerdem bei einer
-        Datenschutz-Aufsichtsbehörde beschweren, z. B. [ZUSTÄNDIGE LANDESDATENSCHUTZBEHÖRDE].</p>
+        Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Landesbeauftragten für den Datenschutz Sachsen-Anhalt.</p>
 
       <h2>10. Mindestalter</h2>
       <p>CachAI richtet sich an Personen ab 16 Jahren.</p>
 
-      <p className="legend">Stand: [DATUM]</p>
+      <p className="legend">Stand: Dezember 2026</p>
     </Legal>
   );
 }

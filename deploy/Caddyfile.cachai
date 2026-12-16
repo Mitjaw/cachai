@@ -30,6 +30,14 @@
 		-Via
 	}
 
+	# Legal and sign-in pages stay out of search engines (contact details are
+	# loaded client-side from /api/legal/contact, which sends the same header).
+	@cachai_noindex path /legal /legal/* /auth/*
+	header @cachai_noindex {
+		defer
+		X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
+	}
+
 	# Analytics, first-party: exactly two Umami endpoints, nothing else of it.
 	@cachai_umami_script {
 		method GET HEAD

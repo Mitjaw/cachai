@@ -7,6 +7,7 @@ caller can never read or change another owner's rows; foreign ids are 404.
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import logging
 import random
@@ -14,7 +15,7 @@ from contextlib import asynccontextmanager
 from datetime import timedelta
 from typing import Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
@@ -122,6 +123,19 @@ async def public_config():
                    "guest_retention_days": config.GUEST_RETENTION_DAYS},
         "umami_website_id": config.UMAMI_WEBSITE_ID or None,
     }
+
+
+@app.get("/api/legal/contact")
+async def legal_contact(response: Response):
+    """Operator contact for the legal pages. Not in the static HTML or the
+    public repo; the e-mail is base64-encoded so naive harvesters that scan
+    responses for addresses don't match it."""
+    response.headers["X-Robots-Tag"] = "noindex, nofollow, noarchive, nosnippet"
+    if not (config.CONTACT_NAME and config.CONTACT_STREET and config.CONTACT_CITY and config.CONTACT_EMAIL):
+        raise HTTPException(404, "Contact details aren't configured.")
+    return {"name": config.CONTACT_NAME, "street": config.CONTACT_STREET, "city": config.CONTACT_CITY,
+            "country": config.CONTACT_COUNTRY,
+            "email_b64": base64.b64encode(config.CONTACT_EMAIL.encode()).decode()}
 
 
 # ── topics ──────────────────────────────────────────────────────────────────

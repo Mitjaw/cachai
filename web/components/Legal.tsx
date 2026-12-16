@@ -13,7 +13,7 @@ export function Draft() {
 export default function Legal({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <main className="legal">
-      <Head><title>{`${title} · CachAI`}</title><meta name="robots" content="noindex" /></Head>
+      <Head><title>{`${title} · CachAI`}</title><meta name="robots" content="noindex, nofollow, noarchive, nosnippet" /></Head>
       <p><a href="/">← CachAI</a></p>
       <h1>{title}</h1>
       <Draft />

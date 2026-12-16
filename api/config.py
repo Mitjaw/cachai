@@ -109,6 +109,14 @@ POW_TTL_S = _int("POW_TTL_S", 600)
 # Umami (served first-party under /u/ by Caddy). Empty = no analytics.
 UMAMI_WEBSITE_ID = _str("UMAMI_WEBSITE_ID")
 
+# Operator contact for Impressum / Datenschutz. Kept in .env (out of the public
+# repo and out of static HTML); served only by /api/legal/contact.
+CONTACT_NAME = _str("CONTACT_NAME")
+CONTACT_STREET = _str("CONTACT_STREET")
+CONTACT_CITY = _str("CONTACT_CITY")
+CONTACT_COUNTRY = _str("CONTACT_COUNTRY", "Deutschland")
+CONTACT_EMAIL = _str("CONTACT_EMAIL")
+
 # The pre-accounts single-user data is attached to this account on startup.
 LEGACY_OWNER_EMAIL = _str("LEGACY_OWNER_EMAIL").strip().lower()
 
