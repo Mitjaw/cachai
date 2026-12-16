@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useState } from "react";
 import { Check, ChevronDown, RotateCcw, X } from "lucide-react";
 import { addedMsg, api, FeedbackItem, MODE_LABEL, Session } from "@/lib/api";
@@ -105,13 +104,14 @@ export default function FeedbackSheet({ sessionId, onClose, onSaved }: { session
         {s?.status === "error" && (
           <div className="stage stage-error">
             <p>{s.error}</p>
-            <button className="ghost-btn" onClick={retry}><RotateCcw size={14} /> Try again</button>
+            {s.can_retry && <button className="ghost-btn" onClick={retry}><RotateCcw size={14} /> Try again</button>}
           </div>
         )}
 
         {(s?.status === "ready" || s?.status === "saved") && !saved && items.length > 0 && (
           <>
             <p className="sheet-lead">Untick anything you already know.</p>
+            <p className="ai-disclaimer">AI feedback can be wrong. Check words you're unsure about.</p>
             <div className="fb-list">
               {items.map((it, i) => (
                 <WordItem key={i} item={it} checked={!!checked[i]}

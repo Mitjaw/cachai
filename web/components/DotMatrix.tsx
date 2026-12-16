@@ -1,4 +1,3 @@
-"use client";
 /**
  * The thinking indicator: a 5×5 grid of pixels in a forest pill, cycling
  * through small patterns (a pulse growing out of the centre, a comet running

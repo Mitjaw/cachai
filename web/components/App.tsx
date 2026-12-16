@@ -1,6 +1,7 @@
-"use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { History, Layers, Mic, Plus } from "lucide-react";
+import { api, bootstrap, Me, PublicConfig } from "@/lib/api";
+import AccountSheet from "./AccountSheet";
 import SpeakPane from "./SpeakPane";
 import HistoryPane from "./HistoryPane";
 import CardsPane from "./CardsPane";
@@ -29,6 +30,56 @@ export default function App() {
   const say = useCallback((text: string) => setToast((t) => ({ text, n: (t?.n ?? 0) + 1 })), []);
   const clearToast = useCallback(() => setToast(null), []);
   const bump = useCallback(() => setRefresh((r) => r + 1), []);
+  const [me, setMe] = useState<Me | null>(null);
+  const [cfg, setCfg] = useState<PublicConfig | null>(null);
+  const [account, setAccount] = useState(false);
+  const [bootErr, setBootErr] = useState(false);
+  const ready = me !== null && me.kind !== null;
+
+  // Identity first (guest token or account session), then everything else.
+  useEffect(() => {
+    const onMe = (e: Event) => { setMe((e as CustomEvent<Me>).detail); bump(); };
+    const onImported = (e: Event) => {
+      const d = (e as CustomEvent<{ sessions: number; cards: number; reviews: number }>).detail;
+      if (d.sessions || d.cards || d.reviews) say("Your guest progress is now in your account");
+    };
+    window.addEventListener("cachai:me", onMe);
+    window.addEventListener("cachai:imported", onImported);
+    bootstrap().catch(() => setBootErr(true));
+    api.config().then(setCfg).catch(() => {});
+    const qs = new URLSearchParams(location.search);
+    if (qs.has("signedin")) say("You're signed in");
+    if (qs.has("signin_error")) say("Sign-in didn't work. Please try again.");
+    if (qs.has("signedin") || qs.has("signin_error")) history.replaceState(null, "", "/");
+    return () => { window.removeEventListener("cachai:me", onMe); window.removeEventListener("cachai:imported", onImported); };
+  }, [bump, say]);
+
+  // Quota/AI state refresh whenever something may have used AI.
+  useEffect(() => {
+    if (!ready) return;
+    api.me().then((m) => setMe((old) => (old && m.kind === old.kind ? { ...old, quota: m.quota } : old))).catch(() => {});
+    api.config().then(setCfg).catch(() => {});
+  }, [refresh, ready]);
+
+  // Self-hosted, cookieless Umami, served from our own domain under /u/.
+  // Only if configured, and never when the browser asks not to be tracked.
+  useEffect(() => {
+    const id = cfg?.umami_website_id;
+    const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+    if (!id || navigator.doNotTrack === "1" || nav.globalPrivacyControl || document.getElementById("umami")) return;
+    const el = document.createElement("script");
+    el.id = "umami"; el.defer = true; el.src = "/u/script.js";
+    el.setAttribute("data-website-id", id);
+    el.setAttribute("data-host-url", "/u");
+    el.setAttribute("data-do-not-track", "true");
+    el.setAttribute("data-exclude-search", "true");
+    el.setAttribute("data-exclude-hash", "true");
+    document.head.appendChild(el);
+  }, [cfg?.umami_website_id]);
+
+  const aiOff = cfg && !cfg.ai.available ? cfg.ai.message : me?.quota && me.quota.remaining === 0
+    ? (me.kind === "user" ? "You've used all AI feedbacks for today. Come back tomorrow."
+      : "You've used today's free AI feedbacks. Sign in for more, or come back tomorrow.") : null;
 
   const goto = useCallback((i: number, smooth = true) => {
     const el = pager.current;
@@ -56,10 +107,12 @@ export default function App() {
   return (
     <div className="app">
       <div className="pager" ref={pager}>
-        <HistoryPane refreshKey={refresh} onOpen={setDetailId} />
-        <SpeakPane onRecorded={(id) => { setFeedbackId(id); bump(); }} busy={feedbackId !== null} />
-        <CardsPane refreshKey={refresh} onStudy={(group) => setStudying({ group: group ?? null })} onOpenSession={setDetailId}
-          openRequest={openGroup} />
+        <HistoryPane refreshKey={refresh} onOpen={setDetailId} ready={ready} me={me} onAccount={() => setAccount(true)} />
+        <SpeakPane onRecorded={(id) => { setFeedbackId(id); bump(); }} busy={feedbackId !== null} aiOff={aiOff} ready={ready} />
+        {ready ? (
+          <CardsPane refreshKey={refresh} onStudy={(group) => setStudying({ group: group ?? null })} onOpenSession={setDetailId}
+            openRequest={openGroup} />
+        ) : <section className="pane" aria-label="Cards" />}
       </div>
 
       <nav className="bottom-bar" aria-label="Pages">
@@ -77,7 +130,7 @@ export default function App() {
         <Plus size={28} strokeWidth={2.6} />
       </button>
       {listSheet && (
-        <ListSheet onClose={() => setListSheet(false)}
+        <ListSheet onClose={() => setListSheet(false)} guestMax={cfg?.limits.guest_list_max ?? 20} aiOff={aiOff}
           onCreated={(gid, msg) => { setListSheet(false); say(msg); setOpenGroup((o) => ({ id: gid, n: (o?.n ?? 0) + 1 })); bump(); }} />
       )}
 
@@ -89,6 +142,8 @@ export default function App() {
         <FeedbackSheet sessionId={feedbackId} onClose={() => { setFeedbackId(null); bump(); }} onSaved={(msg) => { bump(); say(msg); }} />
       )}
       {studying && <StudyOverlay group={studying.group} onClose={() => { setStudying(null); bump(); }} />}
+      {account && me && <AccountSheet me={me} cfg={cfg} onClose={() => { setAccount(false); bump(); }} say={say} />}
+      {bootErr && <p className="boot-error" role="alert">Couldn't reach the server. Reload to try again.</p>}
       <Toast msg={toast} onDone={clearToast} />
     </div>
   );

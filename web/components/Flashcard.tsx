@@ -1,4 +1,3 @@
-"use client";
 /**
  * Card faces shared by the group grid and the study screen.
  *   Front: the word and nothing else but a quiet word-type label (and a

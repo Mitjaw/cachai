@@ -1,4 +1,3 @@
-"use client";
 /**
  * The speaking visual: a dot-matrix field that rises from the bottom of the
  * screen while the mic is open and moves with the voice.

@@ -1,4 +1,3 @@
-"use client";
 /**
  * One tap → three things on the same mic:
  *   1. MediaRecorder: Opus/WebM mono ~48 kbps (MP4/AAC on Safari), sliced
@@ -20,20 +19,28 @@
  * recorder gets the mic first), restarted with backoff, and the layout
  * makes room while recording.
  *
- * Timeline: counts up to 1:00, then a 30 s buffer, hard stop at 1:30.
+ * Live text (2.) only runs when the user turned it on in settings: the
+ * browser's speech service may send audio to its vendor (Google in Chrome).
+ *
+ * The recording is also kept in this browser (IndexedDB) so History can play
+ * it back; the server deletes its copy right after transcription.
+ *
+ * Timeline: counts up to 1:00, then a 15 s buffer, hard stop at 1:15 (the
+ * server rejects anything longer than 75 s of real audio).
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api, Mode } from "./api";
+import { api, ApiError, Mode, PowSolution } from "./api";
+import { saveRecording } from "./localAudio";
 
 export const TARGET_S = 60;
-export const HARD_STOP_S = 90;
+export const HARD_STOP_S = 74;
 const SLICE_MS = 2000;
 const BITRATE = 48000;
 
 type Phase = "idle" | "starting" | "recording" | "uploading" | "error";
 /** on: text is flowing or expected · off: see liveReason */
 export type LiveState = "on" | "off";
-export type LiveReason = "unsupported" | "insecure" | "blocked" | "conflict" | "stopped" | "network" | null;
+export type LiveReason = "disabled" | "unsupported" | "insecure" | "blocked" | "conflict" | "stopped" | "network" | null;
 
 function pickMime(): string {
   if (typeof MediaRecorder === "undefined") return "";
@@ -67,10 +74,10 @@ export function useRecorder() {
     stream?: MediaStream; rec?: MediaRecorder; sr?: any; ctx?: AudioContext; an?: AnalyserNode; raf?: number;
     sessionId?: number; seq: number; chain: Promise<void>; t0: number; stopping: boolean; live: boolean;
     prevFinals: string; curFinals: string; lastLoud: number; lastSpeech: number; timer?: number; uploadFailed: boolean;
-    srStartedAt: number; quickEnds: number; restartTimer?: number;
+    srStartedAt: number; quickEnds: number; restartTimer?: number; blobs: Blob[];
     resolveDone?: (v: { sessionId: number } | null) => void;
   }>({ seq: 0, chain: Promise.resolve(), t0: 0, stopping: false, live: true, prevFinals: "", curFinals: "",
-       lastLoud: 0, lastSpeech: 0, uploadFailed: false, srStartedAt: 0, quickEnds: 0 });
+       lastLoud: 0, lastSpeech: 0, uploadFailed: false, srStartedAt: 0, quickEnds: 0, blobs: [] });
 
   const note = useCallback((m: string) => {
     setLog((l) => [...l.slice(-30), `${new Date().toLocaleTimeString()} ${m}`]);
@@ -228,13 +235,17 @@ export function useRecorder() {
     if (s.rec.state !== "inactive") s.rec.stop(); // final dataavailable, then onstop
   }, []);
 
-  const start = useCallback(async (topicId: number | null, mode: Mode): Promise<{ sessionId: number } | null> => {
+  const start = useCallback(async (
+    topicId: number | null, mode: Mode,
+    opts: { liveText: boolean; pow: () => Promise<PowSolution | null> },
+  ): Promise<{ sessionId: number } | null> => {
     const s = r.current;
     setError(null); setLog([]);
     setFinalText(""); setInterim(""); setElapsed(0);
-    Object.assign(s, { stopping: false, live: true, prevFinals: "", curFinals: "", lastSpeech: 0, quickEnds: 0, sr: undefined });
+    Object.assign(s, { stopping: false, live: true, prevFinals: "", curFinals: "", lastSpeech: 0, quickEnds: 0, sr: undefined, blobs: [] });
     setLive("on"); setLiveReason(null);
-    if (!window.isSecureContext) { s.live = false; setLive("off"); setLiveReason("insecure"); }
+    if (!opts.liveText) { s.live = false; setLive("off"); setLiveReason("disabled"); }
+    else if (!window.isSecureContext) { s.live = false; setLive("off"); setLiveReason("insecure"); }
     else if (!getSR()) { s.live = false; setLive("off"); setLiveReason("unsupported"); }
 
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
@@ -272,28 +283,22 @@ export function useRecorder() {
     track?.addEventListener("mute", () => { note("track muted"); if (s.live && s.sr) liveOff("conflict"); });
 
     const mime = pickMime();
-    const settings = (track?.getSettings?.() ?? {}) as MediaTrackSettings & Record<string, unknown>;
     let id: number;
     try {
-      id = (await api.createSession(topicId, mode, mime || "audio/webm", {
-        mime: mime || null, bitrate: BITRATE, device: track?.label ?? null,
-        sampleRate: settings.sampleRate ?? null, channelCount: settings.channelCount ?? null,
-        echoCancellation: settings.echoCancellation ?? null, noiseSuppression: settings.noiseSuppression ?? null,
-        autoGainControl: settings.autoGainControl ?? null, ua: navigator.userAgent,
-        live: s.live ? "on" : "off",
-      })).id;
-    } catch {
+      const pow = await opts.pow();
+      id = (await api.createSession(topicId, mode, mime || "audio/webm", pow)).id;
+    } catch (e) {
       s.stopping = true;
       stream.getTracks().forEach((t) => t.stop());
       cleanup();
-      setError("Couldn't reach the server. Check the connection and try again.");
+      setError(e instanceof ApiError ? e.message : "Couldn't reach the server. Check the connection and try again.");
       setPhase("error");
       return null;
     }
     Object.assign(s, { stream, sessionId: id, seq: 0, chain: Promise.resolve(), lastLoud: performance.now(), uploadFailed: false });
     const rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: BITRATE } : { audioBitsPerSecond: BITRATE });
     s.rec = rec;
-    rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) upload(e.data); };
+    rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) { s.blobs.push(e.data); upload(e.data); } };
 
     const done = new Promise<{ sessionId: number } | null>((resolve) => { s.resolveDone = resolve; });
     rec.onstop = async () => {
@@ -307,6 +312,8 @@ export function useRecorder() {
         s.resolveDone?.(null);
         return;
       }
+      saveRecording(id, new Blob(s.blobs, { type: rec.mimeType || mime || "audio/webm" }));
+      s.blobs = [];
       try {
         await api.finish(id, Math.min(duration, HARD_STOP_S), liveText);
         setPhase("idle");

@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useState } from "react";
 import { Check, ChevronLeft, Minus, Pin, PinOff, Play, Plus, Shuffle, Trash2 } from "lucide-react";
 import { api, Card, Counts, Group, GroupDetail } from "@/lib/api";

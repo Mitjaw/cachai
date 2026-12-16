@@ -1,11 +1,12 @@
-"use client";
 /**
  * "What do you want to learn?" → Claude builds a vocabulary list → preview
  * (same rows as the post-speaking feedback, all ticked) → Create list.
  */
 import { useEffect, useRef, useState } from "react";
 import { Mic, Pencil, RotateCcw, Sparkles, Square, X } from "lucide-react";
-import { addedMsg, api, FeedbackItem, GeneratedList, Mode, MODE_LABEL } from "@/lib/api";
+import { addedMsg, api, FeedbackItem, GeneratedList, isGuest, Mode, MODE_LABEL } from "@/lib/api";
+import { prefetchPow, takePow } from "@/lib/pow";
+import { liveTextEnabled, PREF_MODE } from "@/lib/prefs";
 import { WordItem } from "./FeedbackSheet";
 import DotMatrix from "./DotMatrix";
 
@@ -18,7 +19,9 @@ const getSR = (): any => (typeof window === "undefined" ? null : (window as any)
 
 type Step = "input" | "generating" | "preview" | "error";
 
-export default function ListSheet({ onClose, onCreated }: { onClose: () => void; onCreated: (groupId: number, msg: string) => void }) {
+export default function ListSheet({ onClose, onCreated, guestMax, aiOff }: {
+  onClose: () => void; onCreated: (groupId: number, msg: string) => void; guestMax: number; aiOff: string | null;
+}) {
   const [step, setStep] = useState<Step>("input");
   const [topic, setTopic] = useState("");
   const [mode, setMode] = useState<Mode>("chileno");
@@ -36,9 +39,11 @@ export default function ListSheet({ onClose, onCreated }: { onClose: () => void;
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const m = localStorage.getItem("habla-mode") as Mode | null;
+    const m = localStorage.getItem(PREF_MODE) as Mode | null;
     if (m && MODES.includes(m)) setMode(m);
-    setSrOk(!!getSR() && window.isSecureContext);
+    // Dictation uses the browser's speech service: only when the user opted in.
+    setSrOk(liveTextEnabled() && !!getSR() && window.isSecureContext);
+    if (isGuest() && !aiOff) prefetchPow();
     return () => { try { sr.current?.abort(); } catch {} };
   }, []);
 
@@ -77,7 +82,7 @@ export default function ListSheet({ onClose, onCreated }: { onClose: () => void;
     setErr(null); setStep("generating");
     const id = ++reqId.current;
     try {
-      const res = await api.generateList(t, mode, size);
+      const res = await api.generateList(t, mode, size, isGuest() ? await takePow() : null);
       if (id !== reqId.current) return;
       setList(res); setName(res.name); setChecked(res.items.map(() => true)); setStep("preview");
     } catch (e: any) {
@@ -140,14 +145,17 @@ export default function ListSheet({ onClose, onCreated }: { onClose: () => void;
               <span className="opt-label">Words</span>
               <div className="segmented">
                 {SIZES.map((s) => (
-                  <button type="button" key={s} className={size === s ? "active" : ""} onClick={() => setSize(s)}>{s}</button>
+                  <button type="button" key={s} className={size === s ? "active" : ""} onClick={() => setSize(s)}
+                    disabled={isGuest() && s > guestMax} title={isGuest() && s > guestMax ? "Sign in for bigger lists" : undefined}>{s}</button>
                 ))}
               </div>
             </div>
 
-            <button type="submit" className={`gen-btn ${topic.trim() ? "ready" : ""}`} disabled={!topic.trim()}>
+            {aiOff && <p className="speak-note" role="status">{aiOff}</p>}
+            <button type="submit" className={`gen-btn ${topic.trim() && !aiOff ? "ready" : ""}`} disabled={!topic.trim() || !!aiOff}>
               <span className="gen-btn-label"><Sparkles size={18} /> Generate</span>
             </button>
+            <p className="ai-disclaimer">AI-generated lists can be wrong. Check words you're unsure about.</p>
           </form>
         )}
 
@@ -172,6 +180,7 @@ export default function ListSheet({ onClose, onCreated }: { onClose: () => void;
               {list.items.length} words for “{topic.trim()}” · {MODE_LABEL[mode]}. Untick anything you don't want.
               {inDeck > 0 && <> {inDeck} {inDeck === 1 ? "is" : "are"} already in your deck and will be linked, not duplicated.</>}
             </p>
+            <p className="ai-disclaimer">AI feedback can be wrong.</p>
             <div className="fb-list">
               {list.items.map((it, i) => (
                 <WordItem key={i} item={it} checked={!!checked[i]}

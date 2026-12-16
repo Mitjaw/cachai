@@ -1,4 +1,3 @@
-"use client";
 /**
  * The topic deck. It starts face-down; "Draw" spins a strip of cards past a
  * marker, crate-style (fast start, long deceleration, a small overshoot that

@@ -1,6 +1,7 @@
-"use client";
 import { useEffect, useState } from "react";
-import { Activity, api, fmtClock, MODE_LABEL, SessionSummary, Stats } from "@/lib/api";
+import { UserRound } from "lucide-react";
+import { Activity, api, fmtClock, Me, MODE_LABEL, SessionSummary, Stats } from "@/lib/api";
+import LegalLinks from "./LegalLinks";
 
 const STATUS: Record<string, string> = {
   transcribing: "Transcribing", analyzing: "Analyzing", ready: "Not saved yet", error: "Needs attention", saved: "",
@@ -126,17 +127,25 @@ function Row({ label, cells, today, sel, onPick }:
   );
 }
 
-export default function HistoryPane({ refreshKey, onOpen }: { refreshKey: number; onOpen: (id: number) => void }) {
+export default function HistoryPane({ refreshKey, onOpen, ready, me, onAccount }: {
+  refreshKey: number; onOpen: (id: number) => void; ready: boolean; me: Me | null; onAccount: () => void;
+}) {
   const [stats, setStats] = useState<Stats | null>(null);
   const [list, setList] = useState<SessionSummary[] | null>(null);
   useEffect(() => {
+    if (!ready) return;
     api.stats().then(setStats).catch(() => {});
     api.sessions().then(setList).catch(() => {});
-  }, [refreshKey]);
+  }, [refreshKey, ready]);
 
   return (
     <section className="pane pane-history" aria-label="History">
       <div className="pane-inner">
+        <div className="history-top">
+          <button className="acct-btn" onClick={onAccount}>
+            <UserRound size={16} /> {me?.kind === "user" ? (me.email ?? "Account") : "Guest · Sign in"}
+          </button>
+        </div>
         <div className="stat-panel">
           <div className="stat-strip">
             <div className="stat">
@@ -178,6 +187,7 @@ export default function HistoryPane({ refreshKey, onOpen }: { refreshKey: number
             </li>
           ))}
         </ul>
+        <LegalLinks />
       </div>
     </section>
   );
