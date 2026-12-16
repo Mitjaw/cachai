@@ -8,17 +8,23 @@ LLM safety (OWASP LLM Top 10 2025):
     (types, enums, lengths, counts); anything else is rejected.
   * max_tokens, timeouts and a single SDK retry bound every call.
   * No secrets in prompts; nothing from prompts or outputs is logged.
+  * Input hygiene: invisible/format characters (Unicode tag smuggling,
+    zero-width, bidi) are stripped before text reaches the model.
+  * Output guard: items carrying links, e-mail addresses, markup or code are
+    dropped; the app only ever renders the remaining fields as plain text.
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 from typing import Literal
 
 import anthropic
 from pydantic import BaseModel, Field, ValidationError
 
 import config
+from util import clean_text
 
 MODEL = config.ANTHROPIC_MODEL
 EFFORT = config.FEEDBACK_EFFORT
@@ -140,9 +146,35 @@ def client() -> anthropic.AsyncAnthropic:
 
 
 def as_data(text: str, limit: int) -> str:
-    """Untrusted text for a delimited block: capped, and with angle brackets
-    neutralised so it can't close the block or open a fake one."""
-    return text[:limit].replace("<", "‹").replace(">", "›")
+    """Untrusted text for a delimited block: invisible characters stripped,
+    capped, and with angle brackets neutralised so it can't close the block
+    or open a fake one."""
+    return clean_text(text, multiline=True)[:limit].replace("<", "‹").replace(">", "›")
+
+
+# Vocabulary never needs links, addresses, markup or code. If any shows up, an
+# injection got through (or the model drifted): drop that item.
+_SUSPICIOUS = re.compile(
+    r"https?:|www\.|://|\b[\w.-]+\.(?:com|net|org|io|ai|ru|cn|xyz|top|ly|gg|me|app|dev)\b"
+    r"|[\w.+-]+@[\w-]+\.[\w.]+|[<>{}`|\\]|\[[^\]]*\]\(|\b(?:javascript|data|vbscript):",
+    re.IGNORECASE)
+TEXT_FIELDS = ("es", "en", "de", "example_es", "example_en", "example_de")
+
+
+def guard_items(items: list[dict]) -> list[dict]:
+    """Clean every text field and drop items that look like smuggled content."""
+    out = []
+    for it in items:
+        it = dict(it)
+        for f in TEXT_FIELDS:
+            if isinstance(it.get(f), str):
+                it[f] = clean_text(it[f])
+        if not it.get("es") or not it.get("en"):
+            continue
+        if any(isinstance(it.get(f), str) and _SUSPICIOUS.search(it[f]) for f in TEXT_FIELDS):
+            continue
+        out.append(it)
+    return out
 
 
 def usage_of(resp) -> dict:
@@ -187,7 +219,10 @@ def _parse_feedback(resp) -> dict:
         fb = Feedback.model_validate(json.loads(text))
     except (json.JSONDecodeError, ValidationError) as e:
         raise FeedbackError("The AI returned an unusable answer. Try again.", usage_of(resp)) from e
-    return {"items": [i.model_dump() for i in fb.items[:8]], "model": resp.model}
+    items = guard_items([i.model_dump() for i in fb.items])[:8]
+    if not items:
+        raise FeedbackError("The AI returned an unusable answer. Try again.", usage_of(resp))
+    return {"items": items, "model": resp.model}
 
 
 # ── AI vocabulary lists ─────────────────────────────────────────────────────
@@ -317,14 +352,16 @@ async def generate_list(topic: str, mode: str, size: int) -> dict:
     except (json.JSONDecodeError, ValidationError) as e:
         raise FeedbackError("The AI returned an unusable answer. Try again.", usage_of(resp)) from e
     seen, items = set(), []
-    for it in gl.items:
-        k = (it.es.strip().lower(), it.en.strip().lower())
-        if k in seen or not it.es.strip():
+    for d in guard_items([it.model_dump() for it in gl.items]):
+        k = (d["es"].lower(), d["en"].lower())
+        if k in seen:
             continue
         seen.add(k)
-        d = it.model_dump()
-        if d["word_type"] not in WORD_TYPES:
-            d["word_type"] = "other"
         items.append(d)
-    return {"name": gl.name.strip()[:60] or topic[:60], "items": items[:size], "model": resp.model,
+    if not items:
+        raise FeedbackError("The AI returned an unusable answer. Try again.", usage_of(resp))
+    name = clean_text(gl.name)[:60]
+    if _SUSPICIOUS.search(name):
+        name = ""
+    return {"name": name or clean_text(topic)[:60], "items": items[:size], "model": resp.model,
             "usage": {"in": resp.usage.input_tokens, "out": resp.usage.output_tokens}}

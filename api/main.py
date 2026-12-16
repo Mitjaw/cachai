@@ -31,7 +31,7 @@ import srs
 import transcribe
 from auth import Principal
 from security import SecurityMiddleware, client_ip, ip_hash
-from util import find_existing
+from util import clean_text, find_existing
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -551,7 +551,7 @@ class ListRequest(BaseModel):
 
 @app.post("/api/lists/generate")
 async def generate_list(body: ListRequest, request: Request, p: Principal = Owner):
-    topic = body.topic.strip()
+    topic = clean_text(body.topic)
     if not topic:
         raise HTTPException(400, "Describe the topic in a few words (up to 200 characters).")
     if not p.is_user and body.size > config.GUEST_LIST_MAX_SIZE:
@@ -598,10 +598,14 @@ class NewList(BaseModel):
 
 @app.post("/api/lists")
 async def create_list(body: NewList, p: Principal = Owner):
-    name = body.name.strip()[:60]
+    name = clean_text(body.name)[:60]
     if not name:
         raise HTTPException(400, "Give the list a name.")
-    items = [i for i in body.items if i.es.strip() and i.en.strip()][:60]
+    for i in body.items:
+        i.es, i.en = clean_text(i.es), clean_text(i.en)
+        for f in ("de", "example_es", "example_en", "example_de"):
+            setattr(i, f, clean_text(getattr(i, f)) or None)
+    items = [i for i in body.items if i.es and i.en][:60]
     if not items:
         raise HTTPException(400, "Select at least one word.")
     async with db.pool.acquire() as con, con.transaction():

@@ -31,3 +31,28 @@ def find_existing(cards, es: str, en: str):
         if not toks or not en_tokens(c["en"]) or toks & en_tokens(c["en"]):
             return c
     return None
+
+
+# ── text hygiene ────────────────────────────────────────────────────────────
+# Invisible characters are a known prompt-injection carrier ("ASCII
+# smuggling": Unicode tag characters, zero-width and bidi controls, variation
+# selectors) and a spoofing tool in displayed text. Learner text never needs them.
+_INVISIBLE = re.compile(
+    "[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180f\u200b-\u200f\u202a-\u202e"
+    "\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0\ufff9-\ufffb"
+    "\U000e0000-\U000e007f\U000e0100-\U000e01ef]")
+
+
+def clean_text(s: str | None, *, multiline: bool = False) -> str:
+    """NFC-normalise, drop control/format/private-use/invisible characters,
+    and collapse whitespace (keeping newlines only when multiline)."""
+    if not s:
+        return ""
+    s = _INVISIBLE.sub("", unicodedata.normalize("NFC", s))
+    keep = "\n\t" if multiline else ""
+    s = "".join(ch for ch in s if ch in keep or unicodedata.category(ch) not in ("Cc", "Cf", "Co", "Cs"))
+    if multiline:
+        s = re.sub(r"[ \t]+", " ", s)
+        s = re.sub(r"\n{3,}", "\n\n", s)
+        return s.strip()
+    return re.sub(r"\s+", " ", s).strip()
