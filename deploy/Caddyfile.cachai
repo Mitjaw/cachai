@@ -89,10 +89,7 @@
 cachai.wilmstech.com {
 	import closed_guard
 	bind 100.117.143.10 # PUBLIC FLIP: delete this line
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1 8.8.8.8
-	}
+	# HTTP-01 (public A record exists; content stays tailnet-only via bind + remote_ip gate)
 	route {
 		import cachai_tailnet_only # PUBLIC FLIP: delete this line
 		import cachai_app
@@ -103,10 +100,7 @@ cachai.wilmstech.com {
 cachai-stats.wilmstech.com {
 	import closed_guard
 	bind 100.117.143.10
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1 8.8.8.8
-	}
+	# HTTP-01 (public A record exists; content stays tailnet-only via bind + remote_ip gate)
 	@tailscale remote_ip 100.64.0.0/10
 	handle @tailscale {
 		header {
@@ -121,19 +115,14 @@ cachai-stats.wilmstech.com {
 	respond 403
 }
 
-# Old hackathon address: Tailnet-only, serves the same app (it already has a
-# certificate; cachai.wilmstech.com gets one once the Cloudflare token works).
-# After the public flip, replace the route body with:
-#   redir https://cachai.wilmstech.com{uri} 308
+# Old hackathon address: tailnet-only, sends everyone to the canonical host
+# (one origin, so logins and on-device data aren't split across two hosts).
 sourcehacks.wilmstech.com {
 	import closed_guard
 	bind 100.117.143.10
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1 8.8.8.8
-	}
+	# HTTP-01 (public A record exists; content stays tailnet-only via bind + remote_ip gate)
 	route {
 		import cachai_tailnet_only
-		import cachai_app
+		redir https://cachai.wilmstech.com{uri} 308
 	}
 }
