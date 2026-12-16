@@ -1,0 +1,133 @@
+# ── CachAI — Chilean Spanish speaking practice (/root/projects/sourcehacks-hackathon) ──
+# Source of truth: deploy/Caddyfile.cachai in the repo; pasted into /etc/caddy/Caddyfile.
+#   web    127.0.0.1:3088  static export (nginx, unprivileged)
+#   api    127.0.0.1:8088  FastAPI
+#   umami  127.0.0.1:3089  analytics; public site exposes only /u/script.js + /u/api/send
+#
+# TAILNET-ONLY until the public flip. To go public, in the cachai.wilmstech.com
+# block delete the two lines marked "PUBLIC FLIP" (see LAUNCH_REPORT.md §4).
+
+(cachai_tailnet_only) {
+	@cachai_outside not remote_ip 100.64.0.0/10
+	respond @cachai_outside 403
+}
+
+(cachai_app) {
+	encode zstd gzip
+	# defer: applied after the upstream answered, so they always win.
+	header {
+		defer
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "microphone=(self), camera=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		-Server
+		-X-Powered-By
+		-Via
+	}
+
+	# Analytics, first-party: exactly two Umami endpoints, nothing else of it.
+	@cachai_umami_script {
+		method GET HEAD
+		path /u/script.js
+	}
+	handle @cachai_umami_script {
+		rewrite * /script.js
+		reverse_proxy 127.0.0.1:3089
+	}
+	@cachai_umami_send {
+		method POST
+		path /u/api/send
+	}
+	handle @cachai_umami_send {
+		request_body {
+			max_size 16KB
+		}
+		rewrite * /api/send
+		reverse_proxy 127.0.0.1:3089 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+	handle /u/* {
+		respond 404
+	}
+
+	handle /api/* {
+		# Audio is uploaded in ~2 s chunks; a whole 90 s recording at up to
+		# 256 kbit/s is < 3 MB, and the API also caps chunks (1 MB) and totals.
+		request_body {
+			max_size 3MB
+		}
+		reverse_proxy 127.0.0.1:8088 {
+			# The API rate-limits per client IP: always the real peer, never a
+			# client-supplied header.
+			header_up X-Forwarded-For {remote_host}
+			transport http {
+				response_header_timeout 60s
+			}
+		}
+	}
+
+	handle {
+		request_body {
+			max_size 16KB
+		}
+		reverse_proxy 127.0.0.1:3088
+	}
+}
+
+cachai.wilmstech.com {
+	import closed_guard
+	bind 100.117.143.10 # PUBLIC FLIP: delete this line
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+		resolvers 1.1.1.1 8.8.8.8
+	}
+	route {
+		import cachai_tailnet_only # PUBLIC FLIP: delete this line
+		import cachai_app
+	}
+}
+
+# Umami dashboard: Tailscale-only, permanently.
+cachai-stats.wilmstech.com {
+	import closed_guard
+	bind 100.117.143.10
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+		resolvers 1.1.1.1 8.8.8.8
+	}
+	@tailscale remote_ip 100.64.0.0/10
+	handle @tailscale {
+		header {
+			defer
+			X-Frame-Options "DENY"
+			X-Content-Type-Options "nosniff"
+			Referrer-Policy "no-referrer"
+			X-Robots-Tag "noindex, nofollow"
+		}
+		reverse_proxy 127.0.0.1:3089
+	}
+	respond 403
+}
+
+# Old hackathon address: Tailnet-only, serves the same app (it already has a
+# certificate; cachai.wilmstech.com gets one once the Cloudflare token works).
+# After the public flip, replace the route body with:
+#   redir https://cachai.wilmstech.com{uri} 308
+sourcehacks.wilmstech.com {
+	import closed_guard
+	bind 100.117.143.10
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+		resolvers 1.1.1.1 8.8.8.8
+	}
+	route {
+		import cachai_tailnet_only
+		import cachai_app
+	}
+}
