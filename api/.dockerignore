@@ -1,0 +1,5 @@
+__pycache__
+*.pyc
+seed/__pycache__
+seed/*.py
+seed/vocab.txt

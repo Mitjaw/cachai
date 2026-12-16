@@ -1,0 +1,10 @@
+# Direct dependencies. requirements.txt is the fully pinned lock generated
+# from this file (see README "Updating dependencies").
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+asyncpg==0.32.0
+pydantic==2.14.4
+fsrs==6.3.4
+faster-whisper==1.2.1
+numpy==2.2.6
+anthropic==2.21.0
