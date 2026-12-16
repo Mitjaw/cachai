@@ -56,11 +56,17 @@
 		respond 404
 	}
 
+	# Audio chunks are the only large bodies: ~2 s each, the API caps a chunk
+	# at 1 MB and a recording at 3 MB (90 s at 256 kbit/s is < 3 MB).
+	# Every other API body is small JSON (a 60-word list is < 100 KB).
 	handle /api/* {
-		# Audio is uploaded in ~2 s chunks; a whole 90 s recording at up to
-		# 256 kbit/s is < 3 MB, and the API also caps chunks (1 MB) and totals.
-		request_body {
-			max_size 3MB
+		@cachai_chunk path_regexp ^/api/sessions/[0-9]+/chunk$
+		request_body @cachai_chunk {
+			max_size 1100KB
+		}
+		@cachai_json not path_regexp ^/api/sessions/[0-9]+/chunk$
+		request_body @cachai_json {
+			max_size 256KB
 		}
 		reverse_proxy 127.0.0.1:8088 {
 			# The API rate-limits per client IP: always the real peer, never a
