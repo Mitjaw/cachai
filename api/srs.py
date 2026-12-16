@@ -1,29 +1,31 @@
-"""Anki-style study queue on top of py-fsrs (6.x).
+"""Anki-style study queue on top of py-fsrs (6.x), per owner.
 
 Behaviour, modelled on Anki's v3 scheduler:
-  * One queue across all cards. A group can also be studied on its own: that
-    is a filtered view of the same queue (same cards, same FSRS state, same
-    daily new-card cap), so a review in a group counts everywhere.
-  * The day rolls over at 04:00 America/Santiago.
-  * New cards are capped per day (settings.new_per_day); the cap counts cards
-    whose *first* review happened today, exactly like Anki.
+  * One queue across all cards the owner can see (shared seed cards plus
+    their own). A group can also be studied on its own: a filtered view of
+    the same queue with the same daily new-card cap.
+  * The day rolls over at 04:00 in TZ_NAME.
+  * New cards are capped per day (user setting new_per_day); the cap counts
+    cards whose *first* review happened today, exactly like Anki.
   * Learning / relearning cards that are due come first. If nothing else is
-    left, learning cards due within LEARN_AHEAD are shown early, so learning
-    steps come back within the same session.
+    left, learning cards due within LEARN_AHEAD are shown early.
   * Due reviews and new cards are interleaved, never "all new first".
-  * Button intervals come from an unfuzzed scheduler: Anki also shows the
-    pre-fuzz interval on the buttons, then fuzzes the real one.
+  * Button intervals come from an unfuzzed scheduler.
+
+Every query takes the owner id as $1, and a card is only ever visible when it
+is a seed card (owner NULL) or owned by that owner.
 """
 from __future__ import annotations
 
-import os
 import random
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from fsrs import Card, Rating, Scheduler, State
 
-TZ = ZoneInfo(os.environ.get("TZ_NAME", "America/Santiago"))
+import config
+
+TZ = ZoneInfo(config.TZ_NAME)
 ROLLOVER_HOUR = 4
 LEARN_AHEAD = timedelta(minutes=20)
 
@@ -51,15 +53,8 @@ def day_bounds(now: datetime | None = None) -> tuple[datetime, datetime]:
 def to_fsrs(row) -> Card:
     if row["state"] == NEW:
         return Card(card_id=row["id"], due=now_utc())
-    return Card(
-        card_id=row["id"],
-        state=State(row["state"]),
-        step=row["step"],
-        stability=row["stability"],
-        difficulty=row["difficulty"],
-        due=row["due"],
-        last_review=row["last_review"],
-    )
+    return Card(card_id=row["id"], state=State(row["state"]), step=row["step"], stability=row["stability"],
+                difficulty=row["difficulty"], due=row["due"], last_review=row["last_review"])
 
 
 def fmt_interval(delta: timedelta) -> str:
@@ -85,21 +80,26 @@ def preview(row, now: datetime | None = None) -> dict[str, str]:
     return out
 
 
-CARD_COLS = "c.id, c.es, c.en, c.de, c.word_type, c.example_es, c.example_en, c.example_de, c.is_chilenismo, c.state, c.step, c.stability, c.difficulty, c.due, c.last_review, c.reps, c.lapses"
+# $1 is always the owner.
+VISIBLE = "(c.owner_id IS NULL OR c.owner_id = $1)"
+FROM = "FROM cards c LEFT JOIN card_state cs ON cs.card_id = c.id AND cs.owner_id = $1"
+STATE = "coalesce(cs.state, 0)"
+DUE = "coalesce(cs.due, c.created_at)"
+CARD_COLS = (f"c.id, c.owner_id, c.es, c.en, c.de, c.word_type, c.example_es, c.example_en, c.example_de, "
+             f"c.is_chilenismo, {STATE} AS state, cs.step, cs.stability, cs.difficulty, {DUE} AS due, "
+             f"cs.last_review, coalesce(cs.reps, 0) AS reps, coalesce(cs.lapses, 0) AS lapses")
+# Groups the owner can see: seed topic groups and their own.
+GROUP_VISIBLE = "(g.owner_id IS NULL OR g.owner_id = $1)"
 
-# New cards: words from your own speaking sessions first (newest session
-# first), then your own AI lists (newest first), then the topic groups in
-# their teaching order.
+# New cards: words from your own speaking sessions first (newest first), then
+# your own AI lists (newest first), then the topic groups in teaching order.
 NEW_ORDER_SQL = f"""
-SELECT {CARD_COLS},
-       bool_or(g.section = 'sessions') AS from_session,
-       max(CASE WHEN g.section = 'sessions' THEN g.id END) AS session_gid,
-       min(CASE WHEN g.section = 'topics' THEN g.order_index * 10000 + gc.position END) AS topic_rank
-FROM cards c
+SELECT {CARD_COLS}
+{FROM}
 LEFT JOIN group_cards gc ON gc.card_id = c.id
-LEFT JOIN groups g ON g.id = gc.group_id
-WHERE c.state = 0
-GROUP BY c.id
+LEFT JOIN groups g ON g.id = gc.group_id AND {GROUP_VISIBLE}
+WHERE {VISIBLE} AND {STATE} = 0
+GROUP BY c.id, cs.owner_id, cs.card_id
 ORDER BY bool_or(g.section = 'sessions') DESC NULLS LAST,
          max(CASE WHEN g.section = 'sessions' THEN g.id END) DESC NULLS LAST,
          bool_or(g.section = 'lists') DESC NULLS LAST,
@@ -109,115 +109,114 @@ ORDER BY bool_or(g.section = 'sessions') DESC NULLS LAST,
 """
 
 
-async def new_limit(con) -> int:
-    v = await con.fetchval("SELECT value FROM settings WHERE key = 'new_per_day'")
+async def new_limit(con, owner: int) -> int:
+    v = await con.fetchval("SELECT value FROM user_settings WHERE owner_id=$1 AND key='new_per_day'", owner)
     try:
-        return max(0, int(v))
+        return max(0, int(v)) if v is not None else 20
     except (TypeError, ValueError):
         return 20
 
 
-def group_filter(group_id: int | None) -> str:
-    """SQL fragment restricting `cards c` to one group. group_id is an int
-    (validated by FastAPI), so inlining it is safe."""
+def group_filter(group_id: int | None, param: int) -> str:
+    """Restrict `cards c` to one group, passed as parameter $param."""
     if group_id is None:
         return ""
-    return f" AND c.id IN (SELECT card_id FROM group_cards WHERE group_id = {int(group_id)})"
+    return f" AND c.id IN (SELECT card_id FROM group_cards WHERE group_id = ${param})"
 
 
-def new_order_sql(group_id: int | None) -> str:
-    if group_id is None:
-        return NEW_ORDER_SQL
-    # Inside one group, its own order.
-    return f"""SELECT {CARD_COLS} FROM cards c
-               JOIN group_cards gc ON gc.card_id = c.id AND gc.group_id = {int(group_id)}
-               WHERE c.state = 0 ORDER BY gc.position, c.id"""
+def _args(owner: int, group_id: int | None, *rest):
+    return (owner, *rest, group_id) if group_id is not None else (owner, *rest)
 
 
-async def counts(con, now: datetime | None = None, group_id: int | None = None) -> dict:
+async def counts(con, owner: int, now: datetime | None = None, group_id: int | None = None) -> dict:
     now = now or now_utc()
     start, end = day_bounds(now)
-    f = group_filter(group_id)
-    limit = await new_limit(con)
-    # The new-card cap is global: studying a group doesn't bypass it.
+    lim = await new_limit(con, owner)
     introduced = await con.fetchval(
-        "SELECT count(DISTINCT card_id) FROM review_log WHERE was_new AND reviewed_at >= $1", start
-    )
-    total_new = await con.fetchval(f"SELECT count(*) FROM cards c WHERE state = 0{f}")
+        "SELECT count(DISTINCT card_id) FROM review_log WHERE owner_id=$1 AND was_new AND reviewed_at >= $2",
+        owner, start)
+    total_new = await con.fetchval(
+        f"SELECT count(*) {FROM} WHERE {VISIBLE} AND {STATE} = 0{group_filter(group_id, 2)}",
+        *_args(owner, group_id))
     learning = await con.fetchval(
-        f"SELECT count(*) FROM cards c WHERE state IN (1,3) AND due < $1{f}", end
-    )
-    review = await con.fetchval(f"SELECT count(*) FROM cards c WHERE state = 2 AND due < $1{f}", end)
-    new = max(0, min(limit - introduced, total_new))
+        f"SELECT count(*) {FROM} WHERE {VISIBLE} AND {STATE} IN (1,3) AND {DUE} < $2{group_filter(group_id, 3)}",
+        *_args(owner, group_id, end))
+    review = await con.fetchval(
+        f"SELECT count(*) {FROM} WHERE {VISIBLE} AND {STATE} = 2 AND {DUE} < $2{group_filter(group_id, 3)}",
+        *_args(owner, group_id, end))
+    new = max(0, min(lim - introduced, total_new))
     return {"new": new, "learning": learning, "review": review, "total": new + learning + review,
-            "new_limit": limit, "new_today": introduced, "new_available": total_new}
+            "new_limit": lim, "new_today": introduced, "new_available": total_new}
 
 
-async def next_card(con, group_id: int | None = None) -> dict:
+async def next_card(con, owner: int, group_id: int | None = None) -> dict:
     now = now_utc()
     _, end = day_bounds(now)
-    f = group_filter(group_id)
-    c = await counts(con, now, group_id)
+    c = await counts(con, owner, now, group_id)
+    f3 = group_filter(group_id, 3)
 
-    row = await con.fetchrow(
-        f"SELECT {CARD_COLS} FROM cards c WHERE state IN (1,3) AND due <= $1{f} ORDER BY due LIMIT 1", now
-    )
+    learn_sql = f"SELECT {CARD_COLS} {FROM} WHERE {VISIBLE} AND {STATE} IN (1,3) AND {DUE} <= $2{f3} ORDER BY {DUE} LIMIT 1"
+    row = await con.fetchrow(learn_sql, *_args(owner, group_id, now))
     if row is None:
-        rev = c["review"]
-        new = c["new"]
+        rev, new = c["review"], c["new"]
         pick_new = new > 0 and (rev == 0 or random.random() < new / (new + rev))
         if pick_new:
-            row = await con.fetchrow(new_order_sql(group_id) + " LIMIT 1")
+            if group_id is None:
+                row = await con.fetchrow(NEW_ORDER_SQL + " LIMIT 1", owner)
+            else:
+                row = await con.fetchrow(
+                    f"""SELECT {CARD_COLS} {FROM} JOIN group_cards gc ON gc.card_id = c.id AND gc.group_id = $2
+                        WHERE {VISIBLE} AND {STATE} = 0 ORDER BY gc.position, c.id LIMIT 1""", owner, group_id)
         elif rev > 0:
-            # Anki order: most overdue relative to day first, then random-ish.
             row = await con.fetchrow(
-                f"SELECT {CARD_COLS} FROM cards c WHERE state = 2 AND due < $1{f} ORDER BY due LIMIT 1", end
-            )
+                f"SELECT {CARD_COLS} {FROM} WHERE {VISIBLE} AND {STATE} = 2 AND {DUE} < $2{f3} ORDER BY {DUE} LIMIT 1",
+                *_args(owner, group_id, end))
     if row is None:
-        row = await con.fetchrow(
-            f"SELECT {CARD_COLS} FROM cards c WHERE state IN (1,3) AND due <= $1{f} ORDER BY due LIMIT 1",
-            now + LEARN_AHEAD,
-        )
+        row = await con.fetchrow(learn_sql, *_args(owner, group_id, now + LEARN_AHEAD))
     if row is None:
         later = await con.fetchval(
-            f"SELECT min(due) FROM cards c WHERE state IN (1,3) AND due < $1{f}", end)
-        return {"card": None, "counts": c,
-                "next_learning_in_s": (later - now).total_seconds() if later else None}
+            f"SELECT min({DUE}) {FROM} WHERE {VISIBLE} AND {STATE} IN (1,3) AND {DUE} < $2{f3}",
+            *_args(owner, group_id, end))
+        return {"card": None, "counts": c, "next_learning_in_s": (later - now).total_seconds() if later else None}
 
     card = card_json(row)
     card["queue"] = "new" if row["state"] == NEW else ("review" if row["state"] == REVIEW else "learning")
     return {"card": card, "intervals": preview(row, now), "counts": c}
 
 
-async def review(con, card_id: int, rating_name: str, duration_ms: int | None = None) -> dict:
+async def fetch_card(con, owner: int, card_id: int, lock: bool = False):
+    return await con.fetchrow(
+        f"SELECT {CARD_COLS} {FROM} WHERE c.id = $2 AND {VISIBLE}" + (" FOR UPDATE OF c" if lock else ""),
+        owner, card_id)
+
+
+async def review(con, owner: int, card_id: int, rating_name: str, duration_ms: int | None = None) -> dict:
     rating = RATINGS[rating_name]
     now = now_utc()
     async with con.transaction():
-        row = await con.fetchrow(f"SELECT {CARD_COLS} FROM cards c WHERE id = $1 FOR UPDATE", card_id)
+        row = await fetch_card(con, owner, card_id, lock=True)
         if row is None:
             raise KeyError(card_id)
         updated, _ = scheduler.review_card(to_fsrs(row), rating, now)
         lapse = row["state"] == REVIEW and rating == Rating.Again
         await con.execute(
-            """UPDATE cards SET state=$2, step=$3, stability=$4, difficulty=$5, due=$6, last_review=$7,
-                      reps = reps + 1, lapses = lapses + $8 WHERE id = $1""",
-            card_id, int(updated.state), updated.step, updated.stability, updated.difficulty,
-            updated.due, updated.last_review, 1 if lapse else 0,
-        )
+            """INSERT INTO card_state (owner_id, card_id, state, step, stability, difficulty, due, last_review, reps, lapses)
+               VALUES ($1,$2,$3,$4,$5,$6,$7,$8,1,$9)
+               ON CONFLICT (owner_id, card_id) DO UPDATE SET state=EXCLUDED.state, step=EXCLUDED.step,
+                 stability=EXCLUDED.stability, difficulty=EXCLUDED.difficulty, due=EXCLUDED.due,
+                 last_review=EXCLUDED.last_review, reps=card_state.reps + 1,
+                 lapses=card_state.lapses + EXCLUDED.lapses""",
+            owner, card_id, int(updated.state), updated.step, updated.stability, updated.difficulty,
+            updated.due, updated.last_review, 1 if lapse else 0)
         await con.execute(
-            """INSERT INTO review_log (card_id, rating, state_before, was_new, reviewed_at, due_after, duration_ms)
-               VALUES ($1,$2,$3,$4,$5,$6,$7)""",
-            card_id, int(rating), row["state"], row["state"] == NEW, now, updated.due, duration_ms,
-        )
+            """INSERT INTO review_log (owner_id, card_id, rating, state_before, was_new, reviewed_at, due_after, duration_ms)
+               VALUES ($1,$2,$3,$4,$5,$6,$7,$8)""",
+            owner, card_id, int(rating), row["state"], row["state"] == NEW, now, updated.due, duration_ms)
     return {"due": updated.due.isoformat(), "state": int(updated.state)}
 
 
-async def reset(con, card_id: int):
-    await con.execute(
-        """UPDATE cards SET state=0, step=NULL, stability=NULL, difficulty=NULL, due=now(),
-                  last_review=NULL WHERE id=$1""",
-        card_id,
-    )
+async def reset(con, owner: int, card_id: int):
+    await con.execute("DELETE FROM card_state WHERE owner_id=$1 AND card_id=$2", owner, card_id)
 
 
 def card_json(row) -> dict:
