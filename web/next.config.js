@@ -1,11 +1,14 @@
 /** @type {import('next').NextConfig} */
+// Static export: the web container only serves files. No Next.js server runs
+// in production, so server-side Next.js/RSC vulnerability classes (middleware
+// auth bypass, RSC deserialization, image-optimizer SSRF/DoS) don't apply.
+// The Pages Router emits no inline <script> (only a JSON data block), which
+// allows a CSP of script-src 'self' without 'unsafe-inline'.
 const nextConfig = {
-  output: "standalone",
+  output: "export",
   reactStrictMode: true,
-  // In production Caddy routes /api/* straight to the API container; this
-  // rewrite keeps relative URLs working in `next dev` / direct web hits.
-  async rewrites() {
-    return [{ source: "/api/:path*", destination: (process.env.API_URL || "http://api:8000") + "/api/:path*" }];
-  },
+  poweredByHeader: false,
+  images: { unoptimized: true },
+  productionBrowserSourceMaps: false,
 };
 module.exports = nextConfig;
