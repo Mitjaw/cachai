@@ -15,6 +15,7 @@ services:
     networks: [cachai]
   api:
     environment:
+      ALERT_WEBHOOK_URL: ""   # never message the real Telegram from tests
       SMTP_HOST: smtp-sink
       SMTP_PORT: "2525"
       SMTP_FROM: "CachAI Test <test@cachai.invalid>"
