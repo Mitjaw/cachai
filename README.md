@@ -1,6 +1,10 @@
+# CachAI
+
+**Try it: [cach-ai.xyz](https://cach-ai.xyz)** · **Demo video: [youtu.be/u7f6E33s7UQ](https://youtu.be/u7f6E33s7UQ)**
+
 I'm spending an exchange year in Valdivia, Chile. When I arrived, I struggled with Spanish, especially the very distinct Chilean Spanish. I started learning vocabulary with AI, which helped, but it took a lot of trial and error to figure out which words were worth learning, I often forgot words I had already learned, and I almost never got feedback on what I was missing. Nobody wants to correct you every two sentences on how to say something more naturally, especially if they already understand you.
 
-So for the SourceHacks V1 hackathon, I built the app I wish I'd had on day one.
+So I built the app I wish I'd had on day one.
 
 ## What it does
 
@@ -21,7 +25,7 @@ CachAI turns one minute of speaking into the vocabulary you were missing.
 - AI: Claude Sonnet 5.5 analyzes the transcript and returns structured vocabulary feedback
 - Spaced repetition: FSRS, the algorithm modern Anki uses
 
-I built it mainly with Claude Code. The premade vocabulary lists and the visual style come from learning tools I made for myself before the hackathon, when I arrived in Chile.
+I built it mainly with Claude Code. The premade vocabulary lists and the visual style come from learning tools I made for myself when I arrived in Chile.
 
 ## Challenges
 
