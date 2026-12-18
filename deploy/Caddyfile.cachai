@@ -4,8 +4,14 @@
 #   api    127.0.0.1:8088  FastAPI
 #   umami  127.0.0.1:3089  analytics; public site exposes only /u/script.js + /u/api/send
 #
-# TAILNET-ONLY until the public flip. To go public, in the cachai.wilmstech.com
-# block delete the two lines marked "PUBLIC FLIP" (see LAUNCH_REPORT.md §4).
+# Canonical host: cach-ai.xyz (DNS at the registrar: A @ and A * -> 204.168.129.55).
+# Tailnet clients resolve it to <TAILNET_IP> via dnsmasq + a Tailscale Split DNS
+# route (cach-ai.xyz -> <TAILNET_IP>), the same way as wilmstech.com.
+# <TAILNET_IP>: replace with the server's Tailscale address (`tailscale ip -4`)
+# when copying this into /etc/caddy/Caddyfile.
+#
+# PUBLIC since 2026-12-18. To make it tailnet-only again, add to the cach-ai.xyz and
+# www.cach-ai.xyz blocks: `bind <TAILNET_IP>` and, first inside route, `import cachai_tailnet_only`.
 
 (cachai_tailnet_only) {
 	@cachai_outside not remote_ip 100.64.0.0/10
@@ -94,20 +100,31 @@
 	}
 }
 
-cachai.wilmstech.com {
+cach-ai.xyz {
 	import closed_guard
-	bind 100.117.143.10 # PUBLIC FLIP: delete this line
-	# HTTP-01 (public A record exists; content stays tailnet-only via bind + remote_ip gate)
+	# Public since 2026-12-18 (HTTP-01 certificate)
 	route {
-		import cachai_tailnet_only # PUBLIC FLIP: delete this line
 		import cachai_app
 	}
 }
 
+www.cach-ai.xyz {
+	route {
+		redir https://cach-ai.xyz{uri} 308
+	}
+}
+
+# Future subdomain: copy, uncomment, set the port, then /usr/local/bin/caddy-reload.
+# Each name gets its own HTTP-01 certificate on the first reload (no wildcard cert).
+# app.cach-ai.xyz {
+# 	encode zstd gzip
+# 	reverse_proxy 127.0.0.1:PORT
+# }
+
 # Umami dashboard: Tailscale-only, permanently.
 cachai-stats.wilmstech.com {
 	import closed_guard
-	bind 100.117.143.10
+	bind <TAILNET_IP>
 	# HTTP-01 (public A record exists; content stays tailnet-only via bind + remote_ip gate)
 	@tailscale remote_ip 100.64.0.0/10
 	handle @tailscale {
@@ -123,14 +140,14 @@ cachai-stats.wilmstech.com {
 	respond 403
 }
 
-# Old hackathon address: tailnet-only, sends everyone to the canonical host
-# (one origin, so logins and on-device data aren't split across two hosts).
-sourcehacks.wilmstech.com {
+# Old addresses: tailnet-only, send everyone to the canonical host (one origin,
+# so logins and on-device data aren't split across hosts).
+cachai.wilmstech.com, sourcehacks.wilmstech.com {
 	import closed_guard
-	bind 100.117.143.10
+	bind <TAILNET_IP>
 	# HTTP-01 (public A record exists; content stays tailnet-only via bind + remote_ip gate)
 	route {
 		import cachai_tailnet_only
-		redir https://cachai.wilmstech.com{uri} 308
+		redir https://cach-ai.xyz{uri} 308
 	}
 }
