@@ -5,7 +5,7 @@
 CachAI helps exchange students, and anyone learning a regional Spanish, close the gap between textbook Spanish and how people actually talk, by turning their own speaking into targeted vocabulary. It's built for Chilean Spanish first.
 
 - **Live app:** [cach-ai.xyz](https://cach-ai.xyz) (free, works without an account)
-- **Demo video:** [youtu.be/u7f6E33s7UQ](https://youtu.be/u7f6E33s7UQ)
+- **Demo video:** [youtu.be/J5ZZOb07lqw](https://youtu.be/J5ZZOb07lqw)
 - **Track:** AI in Education (Ryze Hacks 2026)
 
 ## Why I built it
