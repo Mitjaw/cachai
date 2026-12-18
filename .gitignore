@@ -50,3 +50,9 @@ playwright-report/
 scripts/backup.env
 *.dump
 *.dump.gpg
+
+# --- internal notes kept local ---
+LAUNCH_REPORT.md
+docs/BACKUP.md
+docs/PLAN-features.md
+tests/last_run.txt
